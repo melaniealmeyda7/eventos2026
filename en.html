@@ -2584,10 +2584,10 @@
           </div>
 
           <!-- Grid: Semana 1 & Semana 2 -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10 mb-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 relative z-10 mb-10 items-stretch">
             
             <!-- WEEK 1 -->
-            <div class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-5 sm:p-6 backdrop-blur-md flex flex-col justify-between">
+            <div class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
               <div>
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                   <div class="flex items-center gap-2">
@@ -2674,7 +2674,7 @@
             </div>
 
             <!-- WEEK 2 -->
-            <div class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-5 sm:p-6 backdrop-blur-md flex flex-col justify-between">
+            <div class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
               <div>
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                   <div class="flex items-center gap-2">
@@ -5174,10 +5174,14 @@ An international summit connecting Latin American talent with global employment,
         `;
       }).join('');
 
-      // Auto-scroll active tab into view
+      // Safely auto-scroll ONLY the thumbnails strip container without moving any modal ancestors
       const activeBtn = tabs.children[currentBootcampIndex];
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (activeBtn && tabs) {
+        const scrollTarget = activeBtn.offsetLeft - (tabs.clientWidth / 2) + (activeBtn.clientWidth / 2);
+        tabs.scrollTo({
+          left: Math.max(0, scrollTarget),
+          behavior: 'smooth'
+        });
       }
 
       // Check if viewing Clausura UTEC
@@ -5198,10 +5202,10 @@ An international summit connecting Latin American talent with global employment,
       `;
 
       body.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
           
-          <!-- Graphic Slide Viewer (Col 1: 5 cols on lg) -->
-          <div class="lg:col-span-5 flex flex-col items-center">
+          <!-- Graphic Slide Viewer (Col 1: 5 cols on md/lg) -->
+          <div class="md:col-span-5 flex flex-col items-center">
             ${slideToggleHtml}
             <div class="relative w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl shadow-blue-950 bg-slate-950 group">
               <img id="bootcampSlideMainImg" src="${activeSlideSrc}" alt="${speaker.topic}" class="w-full h-auto object-contain transition-all duration-300 group-hover:scale-[1.01]" />
@@ -5214,8 +5218,8 @@ An international summit connecting Latin American talent with global employment,
             </p>
           </div>
 
-          <!-- Structured Details & Bio (Col 2: 7 cols on lg) -->
-          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+          <!-- Structured Details & Bio (Col 2: 7 cols on md/lg) -->
+          <div class="md:col-span-7 flex flex-col justify-between space-y-5">
             <div>
               <!-- Date, Time and Tags -->
               <div class="flex flex-wrap items-center gap-2 mb-3">
@@ -5301,6 +5305,9 @@ An international summit connecting Latin American talent with global employment,
       const modal = document.getElementById('bootcampModal');
       const backdrop = document.getElementById('bootcampModalBackdrop');
       if (!modal || !backdrop) return;
+
+      modal.scrollLeft = 0;
+      modal.scrollTop = 0;
 
       renderBootcampModalContent();
 
@@ -5400,8 +5407,8 @@ An international summit connecting Latin American talent with global employment,
 <!-- ==================== OPPORTUNEUR BOOTCAMP LAB — PONENTES & MASTER CLASSES MODAL ==================== -->
 <div id="bootcampModalBackdrop" onclick="closeBootcampModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[110] opacity-0 pointer-events-none transition-opacity duration-300" style="display: none;"></div>
 
-<div id="bootcampModal" class="fixed inset-0 z-[115] flex items-center justify-center p-2 sm:p-4 md:p-6 opacity-0 pointer-events-none transition-all duration-300 transform scale-95" style="display: none;">
-  <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border-2 border-blue-500/50 bg-[#070c1e] text-white shadow-2xl shadow-blue-500/30 overflow-hidden" onclick="event.stopPropagation()">
+<div id="bootcampModal" class="fixed inset-0 z-[115] flex items-center justify-center p-2 sm:p-4 md:p-6 opacity-0 pointer-events-none transition-all duration-300 transform scale-95 overflow-hidden" style="display: none; overflow: hidden;">
+  <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border-2 border-blue-500/50 bg-[#070c1e] text-white shadow-2xl shadow-blue-500/30 overflow-hidden mx-auto my-auto shrink-0" onclick="event.stopPropagation()">
     <!-- Ambient Blue Glow -->
     <div class="absolute -top-32 -left-32 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
