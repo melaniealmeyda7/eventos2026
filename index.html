@@ -15,1483 +15,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com">
-
-    /* ==========================================================================
-       BOOTCAMP LAB PONENTES & MASTER CLASSES CONTROLLER
-       ========================================================================== */
-    const bootcampSpeakersData = [
-      {
-        id: "karla-calderon",
-        name: "Karla Calderón",
-        role: "CEO de PAKUCHA • Bióloga marina",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "30/11 | 4–5 PM",
-        avatar: "assets/speaker-karla-calderon.jpg",
-        slideClass: "assets/bootcamp-slides/02-karla-calderon-class.jpg",
-        slideBio: "assets/bootcamp-slides/03-karla-calderon-bio.jpg",
-        topic: "EMPRENDIMIENTO AZUL",
-        subtitle: "Retos y oportunidades",
-        quote: "Ciencia e innovación al servicio de la pesca artesanal.",
-        points: [
-          {
-            title: "Bióloga marina · YLAI 2024",
-            desc: "Magíster en Ecología Marina, especializada en proyectos de innovación e I+D+E en ciencias del mar."
-          },
-          {
-            title: "Proyecto Humboldt II · PNUD",
-            desc: "Especialista en Diversificación Productiva, Seguridad e Inocuidad Alimentaria en Perú."
-          },
-          {
-            title: "Pesca artesanal",
-            desc: "Impulsa el valor agregado de recursos hidrobiológicos con comunidades de Pisco, Marcona y Atico."
-          }
-        ]
-      },
-      {
-        id: "cristian-gutierrez",
-        name: "Cristian Gutiérrez",
-        role: "Fundador & CEO · RONIN",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:30 P.M.",
-        badgeDate: "30/11 | 4:30 PM",
-        avatar: "assets/speaker-cristian-gutierrez.jpg",
-        slideClass: "assets/bootcamp-slides/04-cristian-gutierrez-class.jpg",
-        slideBio: "assets/bootcamp-slides/05-cristian-gutierrez-bio.jpg",
-        topic: "LO QUE NADIE VE, TÚ LO PUEDES",
-        subtitle: "convertir en oportunidad",
-        quote: "Que el bosque en pie valga más que talado.",
-        points: [
-          {
-            title: "RONIN",
-            desc: "Marca peruana de calzado y biomateriales de caucho silvestre y fibras de la Amazonía."
-          },
-          {
-            title: "Impacto en la Amazonía",
-            desc: "Más de una década junto a familias shiringueras del río Pichis (Pasco), cerca de la Reserva Comunal El Sira."
-          },
-          {
-            title: "Reconocimientos",
-            desc: "YLAI Fellow 2016, profesor en UTEC y Gran Premio del Desafío Kunan 2026."
-          }
-        ]
-      },
-      {
-        id: "pedro-crisostomo",
-        name: "Pedro Crisóstomo",
-        role: "Docente PUCP y UTEC",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "MIÉ 2 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "2/12 | 4–5 PM",
-        avatar: "assets/speaker-pedro-crisostomo.jpg",
-        slideClass: "assets/bootcamp-slides/06-pedro-crisostomo-class.jpg",
-        slideBio: "assets/bootcamp-slides/07-pedro-crisostomo-bio.jpg",
-        topic: "SUPERINTELIGENCIA ARTIFICIAL",
-        subtitle: "Reflexionar, crear y competir en una nueva era",
-        quote: "Innovación digital con impacto social y de negocios.",
-        points: [
-          {
-            title: "Innovación digital",
-            desc: "Consultorías en sectores sociales y de negocios."
-          },
-          {
-            title: "Docente PUCP y UTEC",
-            desc: "Procesamiento de imágenes avanzadas con IA y decenas de tesistas en Mecatrónica y Biomédica."
-          },
-          {
-            title: "Fulbright 2009 · YLAI 2016",
-            desc: "Ingeniero Electrónico PUCP, maestría en Computer Science (U. de Illinois) y medallista en Olimpiadas de Matemáticas."
-          }
-        ]
-      },
-      {
-        id: "nataly-napanga",
-        name: "Nataly Napanga",
-        role: "Co-Directora · CEO Splendia",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "VIE 4 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "4/12 | 4–5 PM",
-        avatar: "assets/speaker-nataly-napanga.jpg",
-        slideClass: "assets/bootcamp-slides/08-nataly-napanga-class.jpg",
-        slideBio: "assets/bootcamp-slides/09-nataly-napanga-bio.jpg",
-        topic: "EMPRENDER EN SALUD",
-        subtitle: "Entre la vocación, la innovación y la sostenibilidad",
-        quote: "Investigación e innovación social para el bienestar.",
-        points: [
-          {
-            title: "Psicóloga e investigadora",
-            desc: "14 años de experiencia, 10 de ellos en atención a personas adultas mayores."
-          },
-          {
-            title: "Salud mental",
-            desc: "Fue jefa de Psicología del Instituto Nacional de Salud Mental y coordinadora de campo de la Primera Encuesta Nacional de Salud Mental."
-          },
-          {
-            title: "Splendia",
-            desc: "Fundadora: atención a adultos mayores con dificultades cognitivas, Alzheimer y otras demencias."
-          }
-        ]
-      },
-      {
-        id: "melanie-almeyda",
-        name: "Melanie Almeyda",
-        role: "Fundadora y CEO · Polyglot Map",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 7 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "7/12 | 4–5 PM",
-        avatar: "assets/speaker-melanie-almeyda.jpg",
-        slideClass: "assets/bootcamp-slides/10-melanie-almeyda-class.jpg",
-        slideBio: "assets/bootcamp-slides/11-melanie-almeyda-bio.jpg",
-        topic: "DE USUARIO A ARQUITECTO DE IA",
-        subtitle: "Automatiza procesos y escala tus oportunidades",
-        quote: "Idiomas, tecnología e innovación para oportunidades globales.",
-        points: [
-          {
-            title: "Polyglot Map",
-            desc: "Fundadora y CEO. Traductora e intérprete, docente universitaria y autora de «Conquista Idiomas con PNL»."
-          },
-          {
-            title: "YLAI Fellow 2026 · Harvard",
-            desc: "Becaria del Gobierno de EE. UU. y alumni del Harvard Aspire Leaders Program 2025."
-          },
-          {
-            title: "Product Builder",
-            desc: "Estratega en UX/UI, EdTech y gamificación; políglota de cinco idiomas con +7 años en educación superior."
-          }
-        ]
-      },
-      {
-        id: "jorge-escalante",
-        name: "Jorge Escalante",
-        role: "Director & Cofundador · Protolab",
-        country: "El Salvador",
-        flag: "🇸🇻",
-        date: "MAR 8 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "8/12 | 4–5 PM",
-        avatar: "assets/speaker-jorge-escalante.jpg",
-        slideClass: "assets/bootcamp-slides/12-jorge-escalante-class.jpg",
-        slideBio: "assets/bootcamp-slides/13-jorge-escalante-bio.jpg",
-        topic: "MARKETING DIGITAL CON IA",
-        subtitle: "Potencia tu marketing: del caos al proceso",
-        quote: "De la creación de marca al marketing, con clientes en EE. UU.",
-        points: [
-          {
-            title: "Protolab",
-            desc: "Agencia que administra más de $70,000 anuales en inversión publicitaria en Meta Ads."
-          },
-          {
-            title: "Clientes en EE. UU.",
-            desc: "Exporta servicios a Nueva York, Nueva Jersey y Phoenix, de la creación de marca al marketing."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Seleccionado por el Departamento de Estado de EE. UU.; formado en Arizona State University."
-          }
-        ]
-      },
-      {
-        id: "andrea-vivas",
-        name: "Andrea Vivas",
-        role: "Fundadora · Bespoke Education",
-        country: "Venezuela",
-        flag: "🇻🇪",
-        date: "MIÉ 9 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "9/12 | 4–5 PM",
-        avatar: "assets/speaker-andrea-vivas.png",
-        slideClass: "assets/bootcamp-slides/14-andrea-vivas-class.jpg",
-        slideBio: "assets/bootcamp-slides/15-andrea-vivas-bio.jpg",
-        topic: "SMALL WORDS, BIG IMPACT",
-        subtitle: "Idiomas personalizados para oportunidades globales",
-        quote: "Idiomas personalizados para oportunidades sin fronteras.",
-        points: [
-          {
-            title: "Bespoke Education",
-            desc: "Fundadora y Directora General de una academia de idiomas venezolana 100% remota."
-          },
-          {
-            title: "Aprendizaje personalizado",
-            desc: "Desarrolla habilidades comunicativas para el mundo globalizado."
-          },
-          {
-            title: "Becaria YLAI 2026",
-            desc: "Promueve que el talento latinoamericano acceda a empleos remotos y oportunidades globales."
-          }
-        ]
-      },
-      {
-        id: "jefferson-avilez",
-        name: "Jefferson Avilez",
-        role: "Emprendedor · Educador",
-        country: "Ecuador",
-        flag: "🇪🇨",
-        date: "JUE 10 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "10/12 | 4–5 PM",
-        avatar: "assets/speaker-jefferson-avilez.jpg",
-        slideClass: "assets/bootcamp-slides/16-jefferson-avilez-class.jpg",
-        slideBio: "assets/bootcamp-slides/17-jefferson-avilez-bio.jpg",
-        topic: "UNLOCK YOUR ENGLISH",
-        subtitle: "Técnicas y estrategias para potenciar tu inglés",
-        quote: "Desde una ciudad pequeña, proyectos con visión global.",
-        points: [
-          {
-            title: "Mr. Jeff English",
-            desc: "Fundador y director de una academia de inglés en Babahoyo, Ecuador."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Programa del Departamento de Estado de EE. UU. · 1 de los 10 finalistas de una competencia internacional."
-          },
-          {
-            title: "YLAI Impact Grant",
-            desc: "Proyecto de lectura y storytelling en instituciones educativas."
-          }
-        ]
-      },
-      {
-        id: "clausura-utec",
-        name: "Clausura Presencial UTEC",
-        role: "Aula Magna · Universidad de Ingeniería y Tecnología",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "SÁB 19 DIC",
-        time: "8:00 A.M.",
-        badgeDate: "19/12 | 8:00 AM",
-        avatar: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideClass: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideBio: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        topic: "CLAUSURA PRESENCIAL EN UTEC",
-        subtitle: "Cierre Presencial Oficial del Bootcamp Lab",
-        quote: "Mini canastas navideñas para las primeras 20 personas que lleguen temprano y hayan asistido al Bootcamp Lab.",
-        points: [
-          {
-            title: "Lugar",
-            desc: "Aula Magna UTEC (Jirón Medrano Silva 165, Barranco, Lima, Perú)."
-          },
-          {
-            title: "Fecha y Hora",
-            desc: "Sábado 19 de diciembre · 8:00 a. m. puntual."
-          },
-          {
-            title: "Sorpresas & Certificación",
-            desc: "Mini canastas navideñas para los primeros 20 asistentes y entrega oficial de certificaciones."
-          }
-        ]
-      }
-    ];
-
-    let currentBootcampIndex = 0;
-    let currentBootcampSlideMode = 'class'; // 'class' or 'bio'
-
-    function renderBootcampModalContent() {
-      const speaker = bootcampSpeakersData[currentBootcampIndex];
-      if (!speaker) return;
-
-      const body = document.getElementById('bootcampModalBody');
-      const tabs = document.getElementById('bootcampModalThumbnails');
-      if (!body || !tabs) return;
-
-      // Render top thumbnail tabs
-      tabs.innerHTML = bootcampSpeakersData.map((s, idx) => {
-        const isActive = idx === currentBootcampIndex;
-        const activeClass = isActive 
-          ? 'border-amber-400 bg-amber-500/20 text-white shadow-md shadow-amber-500/20' 
-          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08]';
-        return `
-          <button type="button" onclick="openBootcampModal(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-xl border ${activeClass} flex items-center gap-2 text-left transition-all cursor-pointer">
-            <img src="${s.avatar}" class="w-7 h-7 rounded-lg object-cover border border-white/20 shrink-0" alt="${s.name}" />
-            <div class="min-w-0">
-              <span class="text-[10px] font-mono font-bold block truncate ${isActive ? 'text-amber-300' : 'text-slate-300'}">${s.badgeDate}</span>
-              <span class="text-[11px] font-bold block truncate max-w-[100px] sm:max-w-[120px]">${s.name}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      // Auto-scroll active tab into view
-      const activeBtn = tabs.children[currentBootcampIndex];
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-
-      // Check if viewing Clausura UTEC
-      const isClausura = speaker.id === 'clausura-utec';
-      const activeSlideSrc = (currentBootcampSlideMode === 'bio' && !isClausura) ? speaker.slideBio : speaker.slideClass;
-
-      const slideToggleHtml = isClausura ? '' : `
-        <div class="flex items-center justify-center gap-2 mb-3">
-          <button type="button" onclick="switchBootcampSlideMode('class')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'class' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Master Class</span>
-          </button>
-          <button type="button" onclick="switchBootcampSlideMode('bio')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'bio' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Sobre el Ponente</span>
-          </button>
-        </div>
-      `;
-
-      body.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          <!-- Graphic Slide Viewer (Col 1: 5 cols on lg) -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            ${slideToggleHtml}
-            <div class="relative w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl shadow-blue-950 bg-slate-950 group">
-              <img id="bootcampSlideMainImg" src="${activeSlideSrc}" alt="${speaker.topic}" class="w-full h-auto object-contain transition-all duration-300 group-hover:scale-[1.01]" />
-              <a href="${activeSlideSrc}" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-300 border border-white/20 flex items-center gap-1 hover:brightness-125 transition-all">
-                <i data-lucide="maximize-2" class="w-3 h-3"></i> Ver tamaño completo
-              </a>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">
-              Material oficial del programa presentado por Polyglot Map &amp; Splendia
-            </p>
-          </div>
-
-          <!-- Structured Details & Bio (Col 2: 7 cols on lg) -->
-          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
-            <div>
-              <!-- Date, Time and Tags -->
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-md">
-                  ${speaker.date} • ${speaker.time}
-                </span>
-                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-bold text-xs flex items-center gap-1.5">
-                  <span class="text-sm">${speaker.flag}</span> ${speaker.country}
-                </span>
-                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-mono font-semibold uppercase">
-                  ${isClausura ? 'PRESENCIAL EN UTEC' : 'EN VIVO • 100% VIRTUAL'}
-                </span>
-              </div>
-
-              <!-- Speaker Header with avatar -->
-              <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-4">
-                <img src="${speaker.avatar}" alt="${speaker.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shrink-0" />
-                <div class="min-w-0">
-                  <h3 class="text-xl sm:text-2xl font-black text-white truncate">${speaker.name}</h3>
-                  <p class="text-xs sm:text-sm text-amber-300 font-bold truncate">${speaker.role}</p>
-                </div>
-              </div>
-
-              <!-- Master Class Title -->
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-900/40 via-indigo-950/40 to-slate-900/40 border border-blue-500/30 mb-4">
-                <span class="text-[10px] font-mono uppercase font-black tracking-widest text-amber-400 block mb-1">
-                  ${isClausura ? 'CIERRE PRESENCIAL OFICIAL' : 'MASTER CLASS'}
-                </span>
-                <h4 class="text-lg sm:text-2xl font-black text-white leading-tight">${speaker.topic}</h4>
-                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">${speaker.subtitle}</p>
-              </div>
-
-              <!-- 3 Key Takeaways -->
-              <div class="space-y-2.5 mb-5">
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>Puntos Clave &amp; Trayectoria</span>
-                </h5>
-                ${speaker.points.map((p, idx) => `
-                  <div class="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-colors flex items-start gap-3">
-                    <div class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5 shadow">
-                      ${idx + 1}
-                    </div>
-                    <div class="min-w-0">
-                      <strong class="text-xs font-bold text-white block mb-0.5">${p.title}</strong>
-                      <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-
-              <!-- Slogan / Takeaway Banner -->
-              <div class="p-3.5 rounded-xl bg-blue-950/70 border border-blue-500/40 flex items-center gap-3">
-                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 shrink-0"></i>
-                <p class="text-xs sm:text-sm font-bold text-amber-200 italic">“${speaker.quote}”</p>
-              </div>
-            </div>
-
-            <!-- Modal Action Buttons -->
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm text-center shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                <i data-lucide="ticket" class="w-4 h-4 text-slate-950"></i>
-                <span>Regístrate Gratis en Lu.ma</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="assets/programa-bootcamp-lab-2026.pdf" download="Programa-Bootcamp-Lab-2026.pdf" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/15 transition-all flex items-center gap-2">
-                <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
-                <span class="hidden sm:inline">Descargar PDF</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      `;
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openBootcampModal(index = 0) {
-      currentBootcampIndex = index;
-      currentBootcampSlideMode = 'class';
-
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      renderBootcampModalContent();
-
-      // Show modal
-      backdrop.classList.remove('opacity-0', 'pointer-events-none');
-      backdrop.classList.add('opacity-100');
-      modal.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.add('opacity-100', 'scale-100');
-
-      document.body.style.overflow = 'hidden';
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeBootcampModal() {
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      backdrop.classList.add('opacity-0', 'pointer-events-none');
-      backdrop.classList.remove('opacity-100');
-      modal.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.remove('opacity-100', 'scale-100');
-
-      document.body.style.overflow = '';
-    }
-
-    function switchBootcampSlideMode(mode) {
-      currentBootcampSlideMode = mode;
-      renderBootcampModalContent();
-    }
-
-    function prevBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex - 1 + bootcampSpeakersData.length) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    function nextBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex + 1) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    // Global keyboard listener for modal
-    document.addEventListener('keydown', function(e) {
-      const modal = document.getElementById('bootcampModal');
-      if (!modal || modal.classList.contains('pointer-events-none')) return;
-
-      if (e.key === 'Escape') {
-        closeBootcampModal();
-      } else if (e.key === 'ArrowLeft') {
-        prevBootcampSpeaker();
-      } else if (e.key === 'ArrowRight') {
-        nextBootcampSpeaker();
-      }
-    });
-
-</script>
+  <script src="https://cdn.tailwindcss.com"></script>
   
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest">
-
-    /* ==========================================================================
-       BOOTCAMP LAB PONENTES & MASTER CLASSES CONTROLLER
-       ========================================================================== */
-    const bootcampSpeakersData = [
-      {
-        id: "karla-calderon",
-        name: "Karla Calderón",
-        role: "CEO de PAKUCHA • Bióloga marina",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "30/11 | 4–5 PM",
-        avatar: "assets/speaker-karla-calderon.jpg",
-        slideClass: "assets/bootcamp-slides/02-karla-calderon-class.jpg",
-        slideBio: "assets/bootcamp-slides/03-karla-calderon-bio.jpg",
-        topic: "EMPRENDIMIENTO AZUL",
-        subtitle: "Retos y oportunidades",
-        quote: "Ciencia e innovación al servicio de la pesca artesanal.",
-        points: [
-          {
-            title: "Bióloga marina · YLAI 2024",
-            desc: "Magíster en Ecología Marina, especializada en proyectos de innovación e I+D+E en ciencias del mar."
-          },
-          {
-            title: "Proyecto Humboldt II · PNUD",
-            desc: "Especialista en Diversificación Productiva, Seguridad e Inocuidad Alimentaria en Perú."
-          },
-          {
-            title: "Pesca artesanal",
-            desc: "Impulsa el valor agregado de recursos hidrobiológicos con comunidades de Pisco, Marcona y Atico."
-          }
-        ]
-      },
-      {
-        id: "cristian-gutierrez",
-        name: "Cristian Gutiérrez",
-        role: "Fundador & CEO · RONIN",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:30 P.M.",
-        badgeDate: "30/11 | 4:30 PM",
-        avatar: "assets/speaker-cristian-gutierrez.jpg",
-        slideClass: "assets/bootcamp-slides/04-cristian-gutierrez-class.jpg",
-        slideBio: "assets/bootcamp-slides/05-cristian-gutierrez-bio.jpg",
-        topic: "LO QUE NADIE VE, TÚ LO PUEDES",
-        subtitle: "convertir en oportunidad",
-        quote: "Que el bosque en pie valga más que talado.",
-        points: [
-          {
-            title: "RONIN",
-            desc: "Marca peruana de calzado y biomateriales de caucho silvestre y fibras de la Amazonía."
-          },
-          {
-            title: "Impacto en la Amazonía",
-            desc: "Más de una década junto a familias shiringueras del río Pichis (Pasco), cerca de la Reserva Comunal El Sira."
-          },
-          {
-            title: "Reconocimientos",
-            desc: "YLAI Fellow 2016, profesor en UTEC y Gran Premio del Desafío Kunan 2026."
-          }
-        ]
-      },
-      {
-        id: "pedro-crisostomo",
-        name: "Pedro Crisóstomo",
-        role: "Docente PUCP y UTEC",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "MIÉ 2 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "2/12 | 4–5 PM",
-        avatar: "assets/speaker-pedro-crisostomo.jpg",
-        slideClass: "assets/bootcamp-slides/06-pedro-crisostomo-class.jpg",
-        slideBio: "assets/bootcamp-slides/07-pedro-crisostomo-bio.jpg",
-        topic: "SUPERINTELIGENCIA ARTIFICIAL",
-        subtitle: "Reflexionar, crear y competir en una nueva era",
-        quote: "Innovación digital con impacto social y de negocios.",
-        points: [
-          {
-            title: "Innovación digital",
-            desc: "Consultorías en sectores sociales y de negocios."
-          },
-          {
-            title: "Docente PUCP y UTEC",
-            desc: "Procesamiento de imágenes avanzadas con IA y decenas de tesistas en Mecatrónica y Biomédica."
-          },
-          {
-            title: "Fulbright 2009 · YLAI 2016",
-            desc: "Ingeniero Electrónico PUCP, maestría en Computer Science (U. de Illinois) y medallista en Olimpiadas de Matemáticas."
-          }
-        ]
-      },
-      {
-        id: "nataly-napanga",
-        name: "Nataly Napanga",
-        role: "Co-Directora · CEO Splendia",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "VIE 4 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "4/12 | 4–5 PM",
-        avatar: "assets/speaker-nataly-napanga.jpg",
-        slideClass: "assets/bootcamp-slides/08-nataly-napanga-class.jpg",
-        slideBio: "assets/bootcamp-slides/09-nataly-napanga-bio.jpg",
-        topic: "EMPRENDER EN SALUD",
-        subtitle: "Entre la vocación, la innovación y la sostenibilidad",
-        quote: "Investigación e innovación social para el bienestar.",
-        points: [
-          {
-            title: "Psicóloga e investigadora",
-            desc: "14 años de experiencia, 10 de ellos en atención a personas adultas mayores."
-          },
-          {
-            title: "Salud mental",
-            desc: "Fue jefa de Psicología del Instituto Nacional de Salud Mental y coordinadora de campo de la Primera Encuesta Nacional de Salud Mental."
-          },
-          {
-            title: "Splendia",
-            desc: "Fundadora: atención a adultos mayores con dificultades cognitivas, Alzheimer y otras demencias."
-          }
-        ]
-      },
-      {
-        id: "melanie-almeyda",
-        name: "Melanie Almeyda",
-        role: "Fundadora y CEO · Polyglot Map",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 7 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "7/12 | 4–5 PM",
-        avatar: "assets/speaker-melanie-almeyda.jpg",
-        slideClass: "assets/bootcamp-slides/10-melanie-almeyda-class.jpg",
-        slideBio: "assets/bootcamp-slides/11-melanie-almeyda-bio.jpg",
-        topic: "DE USUARIO A ARQUITECTO DE IA",
-        subtitle: "Automatiza procesos y escala tus oportunidades",
-        quote: "Idiomas, tecnología e innovación para oportunidades globales.",
-        points: [
-          {
-            title: "Polyglot Map",
-            desc: "Fundadora y CEO. Traductora e intérprete, docente universitaria y autora de «Conquista Idiomas con PNL»."
-          },
-          {
-            title: "YLAI Fellow 2026 · Harvard",
-            desc: "Becaria del Gobierno de EE. UU. y alumni del Harvard Aspire Leaders Program 2025."
-          },
-          {
-            title: "Product Builder",
-            desc: "Estratega en UX/UI, EdTech y gamificación; políglota de cinco idiomas con +7 años en educación superior."
-          }
-        ]
-      },
-      {
-        id: "jorge-escalante",
-        name: "Jorge Escalante",
-        role: "Director & Cofundador · Protolab",
-        country: "El Salvador",
-        flag: "🇸🇻",
-        date: "MAR 8 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "8/12 | 4–5 PM",
-        avatar: "assets/speaker-jorge-escalante.jpg",
-        slideClass: "assets/bootcamp-slides/12-jorge-escalante-class.jpg",
-        slideBio: "assets/bootcamp-slides/13-jorge-escalante-bio.jpg",
-        topic: "MARKETING DIGITAL CON IA",
-        subtitle: "Potencia tu marketing: del caos al proceso",
-        quote: "De la creación de marca al marketing, con clientes en EE. UU.",
-        points: [
-          {
-            title: "Protolab",
-            desc: "Agencia que administra más de $70,000 anuales en inversión publicitaria en Meta Ads."
-          },
-          {
-            title: "Clientes en EE. UU.",
-            desc: "Exporta servicios a Nueva York, Nueva Jersey y Phoenix, de la creación de marca al marketing."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Seleccionado por el Departamento de Estado de EE. UU.; formado en Arizona State University."
-          }
-        ]
-      },
-      {
-        id: "andrea-vivas",
-        name: "Andrea Vivas",
-        role: "Fundadora · Bespoke Education",
-        country: "Venezuela",
-        flag: "🇻🇪",
-        date: "MIÉ 9 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "9/12 | 4–5 PM",
-        avatar: "assets/speaker-andrea-vivas.png",
-        slideClass: "assets/bootcamp-slides/14-andrea-vivas-class.jpg",
-        slideBio: "assets/bootcamp-slides/15-andrea-vivas-bio.jpg",
-        topic: "SMALL WORDS, BIG IMPACT",
-        subtitle: "Idiomas personalizados para oportunidades globales",
-        quote: "Idiomas personalizados para oportunidades sin fronteras.",
-        points: [
-          {
-            title: "Bespoke Education",
-            desc: "Fundadora y Directora General de una academia de idiomas venezolana 100% remota."
-          },
-          {
-            title: "Aprendizaje personalizado",
-            desc: "Desarrolla habilidades comunicativas para el mundo globalizado."
-          },
-          {
-            title: "Becaria YLAI 2026",
-            desc: "Promueve que el talento latinoamericano acceda a empleos remotos y oportunidades globales."
-          }
-        ]
-      },
-      {
-        id: "jefferson-avilez",
-        name: "Jefferson Avilez",
-        role: "Emprendedor · Educador",
-        country: "Ecuador",
-        flag: "🇪🇨",
-        date: "JUE 10 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "10/12 | 4–5 PM",
-        avatar: "assets/speaker-jefferson-avilez.jpg",
-        slideClass: "assets/bootcamp-slides/16-jefferson-avilez-class.jpg",
-        slideBio: "assets/bootcamp-slides/17-jefferson-avilez-bio.jpg",
-        topic: "UNLOCK YOUR ENGLISH",
-        subtitle: "Técnicas y estrategias para potenciar tu inglés",
-        quote: "Desde una ciudad pequeña, proyectos con visión global.",
-        points: [
-          {
-            title: "Mr. Jeff English",
-            desc: "Fundador y director de una academia de inglés en Babahoyo, Ecuador."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Programa del Departamento de Estado de EE. UU. · 1 de los 10 finalistas de una competencia internacional."
-          },
-          {
-            title: "YLAI Impact Grant",
-            desc: "Proyecto de lectura y storytelling en instituciones educativas."
-          }
-        ]
-      },
-      {
-        id: "clausura-utec",
-        name: "Clausura Presencial UTEC",
-        role: "Aula Magna · Universidad de Ingeniería y Tecnología",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "SÁB 19 DIC",
-        time: "8:00 A.M.",
-        badgeDate: "19/12 | 8:00 AM",
-        avatar: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideClass: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideBio: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        topic: "CLAUSURA PRESENCIAL EN UTEC",
-        subtitle: "Cierre Presencial Oficial del Bootcamp Lab",
-        quote: "Mini canastas navideñas para las primeras 20 personas que lleguen temprano y hayan asistido al Bootcamp Lab.",
-        points: [
-          {
-            title: "Lugar",
-            desc: "Aula Magna UTEC (Jirón Medrano Silva 165, Barranco, Lima, Perú)."
-          },
-          {
-            title: "Fecha y Hora",
-            desc: "Sábado 19 de diciembre · 8:00 a. m. puntual."
-          },
-          {
-            title: "Sorpresas & Certificación",
-            desc: "Mini canastas navideñas para los primeros 20 asistentes y entrega oficial de certificaciones."
-          }
-        ]
-      }
-    ];
-
-    let currentBootcampIndex = 0;
-    let currentBootcampSlideMode = 'class'; // 'class' or 'bio'
-
-    function renderBootcampModalContent() {
-      const speaker = bootcampSpeakersData[currentBootcampIndex];
-      if (!speaker) return;
-
-      const body = document.getElementById('bootcampModalBody');
-      const tabs = document.getElementById('bootcampModalThumbnails');
-      if (!body || !tabs) return;
-
-      // Render top thumbnail tabs
-      tabs.innerHTML = bootcampSpeakersData.map((s, idx) => {
-        const isActive = idx === currentBootcampIndex;
-        const activeClass = isActive 
-          ? 'border-amber-400 bg-amber-500/20 text-white shadow-md shadow-amber-500/20' 
-          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08]';
-        return `
-          <button type="button" onclick="openBootcampModal(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-xl border ${activeClass} flex items-center gap-2 text-left transition-all cursor-pointer">
-            <img src="${s.avatar}" class="w-7 h-7 rounded-lg object-cover border border-white/20 shrink-0" alt="${s.name}" />
-            <div class="min-w-0">
-              <span class="text-[10px] font-mono font-bold block truncate ${isActive ? 'text-amber-300' : 'text-slate-300'}">${s.badgeDate}</span>
-              <span class="text-[11px] font-bold block truncate max-w-[100px] sm:max-w-[120px]">${s.name}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      // Auto-scroll active tab into view
-      const activeBtn = tabs.children[currentBootcampIndex];
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-
-      // Check if viewing Clausura UTEC
-      const isClausura = speaker.id === 'clausura-utec';
-      const activeSlideSrc = (currentBootcampSlideMode === 'bio' && !isClausura) ? speaker.slideBio : speaker.slideClass;
-
-      const slideToggleHtml = isClausura ? '' : `
-        <div class="flex items-center justify-center gap-2 mb-3">
-          <button type="button" onclick="switchBootcampSlideMode('class')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'class' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Master Class</span>
-          </button>
-          <button type="button" onclick="switchBootcampSlideMode('bio')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'bio' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Sobre el Ponente</span>
-          </button>
-        </div>
-      `;
-
-      body.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          <!-- Graphic Slide Viewer (Col 1: 5 cols on lg) -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            ${slideToggleHtml}
-            <div class="relative w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl shadow-blue-950 bg-slate-950 group">
-              <img id="bootcampSlideMainImg" src="${activeSlideSrc}" alt="${speaker.topic}" class="w-full h-auto object-contain transition-all duration-300 group-hover:scale-[1.01]" />
-              <a href="${activeSlideSrc}" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-300 border border-white/20 flex items-center gap-1 hover:brightness-125 transition-all">
-                <i data-lucide="maximize-2" class="w-3 h-3"></i> Ver tamaño completo
-              </a>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">
-              Material oficial del programa presentado por Polyglot Map &amp; Splendia
-            </p>
-          </div>
-
-          <!-- Structured Details & Bio (Col 2: 7 cols on lg) -->
-          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
-            <div>
-              <!-- Date, Time and Tags -->
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-md">
-                  ${speaker.date} • ${speaker.time}
-                </span>
-                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-bold text-xs flex items-center gap-1.5">
-                  <span class="text-sm">${speaker.flag}</span> ${speaker.country}
-                </span>
-                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-mono font-semibold uppercase">
-                  ${isClausura ? 'PRESENCIAL EN UTEC' : 'EN VIVO • 100% VIRTUAL'}
-                </span>
-              </div>
-
-              <!-- Speaker Header with avatar -->
-              <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-4">
-                <img src="${speaker.avatar}" alt="${speaker.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shrink-0" />
-                <div class="min-w-0">
-                  <h3 class="text-xl sm:text-2xl font-black text-white truncate">${speaker.name}</h3>
-                  <p class="text-xs sm:text-sm text-amber-300 font-bold truncate">${speaker.role}</p>
-                </div>
-              </div>
-
-              <!-- Master Class Title -->
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-900/40 via-indigo-950/40 to-slate-900/40 border border-blue-500/30 mb-4">
-                <span class="text-[10px] font-mono uppercase font-black tracking-widest text-amber-400 block mb-1">
-                  ${isClausura ? 'CIERRE PRESENCIAL OFICIAL' : 'MASTER CLASS'}
-                </span>
-                <h4 class="text-lg sm:text-2xl font-black text-white leading-tight">${speaker.topic}</h4>
-                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">${speaker.subtitle}</p>
-              </div>
-
-              <!-- 3 Key Takeaways -->
-              <div class="space-y-2.5 mb-5">
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>Puntos Clave &amp; Trayectoria</span>
-                </h5>
-                ${speaker.points.map((p, idx) => `
-                  <div class="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-colors flex items-start gap-3">
-                    <div class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5 shadow">
-                      ${idx + 1}
-                    </div>
-                    <div class="min-w-0">
-                      <strong class="text-xs font-bold text-white block mb-0.5">${p.title}</strong>
-                      <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-
-              <!-- Slogan / Takeaway Banner -->
-              <div class="p-3.5 rounded-xl bg-blue-950/70 border border-blue-500/40 flex items-center gap-3">
-                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 shrink-0"></i>
-                <p class="text-xs sm:text-sm font-bold text-amber-200 italic">“${speaker.quote}”</p>
-              </div>
-            </div>
-
-            <!-- Modal Action Buttons -->
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm text-center shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                <i data-lucide="ticket" class="w-4 h-4 text-slate-950"></i>
-                <span>Regístrate Gratis en Lu.ma</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="assets/programa-bootcamp-lab-2026.pdf" download="Programa-Bootcamp-Lab-2026.pdf" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/15 transition-all flex items-center gap-2">
-                <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
-                <span class="hidden sm:inline">Descargar PDF</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      `;
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openBootcampModal(index = 0) {
-      currentBootcampIndex = index;
-      currentBootcampSlideMode = 'class';
-
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      renderBootcampModalContent();
-
-      // Show modal
-      backdrop.classList.remove('opacity-0', 'pointer-events-none');
-      backdrop.classList.add('opacity-100');
-      modal.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.add('opacity-100', 'scale-100');
-
-      document.body.style.overflow = 'hidden';
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeBootcampModal() {
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      backdrop.classList.add('opacity-0', 'pointer-events-none');
-      backdrop.classList.remove('opacity-100');
-      modal.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.remove('opacity-100', 'scale-100');
-
-      document.body.style.overflow = '';
-    }
-
-    function switchBootcampSlideMode(mode) {
-      currentBootcampSlideMode = mode;
-      renderBootcampModalContent();
-    }
-
-    function prevBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex - 1 + bootcampSpeakersData.length) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    function nextBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex + 1) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    // Global keyboard listener for modal
-    document.addEventListener('keydown', function(e) {
-      const modal = document.getElementById('bootcampModal');
-      if (!modal || modal.classList.contains('pointer-events-none')) return;
-
-      if (e.key === 'Escape') {
-        closeBootcampModal();
-      } else if (e.key === 'ArrowLeft') {
-        prevBootcampSpeaker();
-      } else if (e.key === 'ArrowRight') {
-        nextBootcampSpeaker();
-      }
-    });
-
-</script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   
   <!-- Canvas Confetti for Registration -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js">
-
-    /* ==========================================================================
-       BOOTCAMP LAB PONENTES & MASTER CLASSES CONTROLLER
-       ========================================================================== */
-    const bootcampSpeakersData = [
-      {
-        id: "karla-calderon",
-        name: "Karla Calderón",
-        role: "CEO de PAKUCHA • Bióloga marina",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "30/11 | 4–5 PM",
-        avatar: "assets/speaker-karla-calderon.jpg",
-        slideClass: "assets/bootcamp-slides/02-karla-calderon-class.jpg",
-        slideBio: "assets/bootcamp-slides/03-karla-calderon-bio.jpg",
-        topic: "EMPRENDIMIENTO AZUL",
-        subtitle: "Retos y oportunidades",
-        quote: "Ciencia e innovación al servicio de la pesca artesanal.",
-        points: [
-          {
-            title: "Bióloga marina · YLAI 2024",
-            desc: "Magíster en Ecología Marina, especializada en proyectos de innovación e I+D+E en ciencias del mar."
-          },
-          {
-            title: "Proyecto Humboldt II · PNUD",
-            desc: "Especialista en Diversificación Productiva, Seguridad e Inocuidad Alimentaria en Perú."
-          },
-          {
-            title: "Pesca artesanal",
-            desc: "Impulsa el valor agregado de recursos hidrobiológicos con comunidades de Pisco, Marcona y Atico."
-          }
-        ]
-      },
-      {
-        id: "cristian-gutierrez",
-        name: "Cristian Gutiérrez",
-        role: "Fundador & CEO · RONIN",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:30 P.M.",
-        badgeDate: "30/11 | 4:30 PM",
-        avatar: "assets/speaker-cristian-gutierrez.jpg",
-        slideClass: "assets/bootcamp-slides/04-cristian-gutierrez-class.jpg",
-        slideBio: "assets/bootcamp-slides/05-cristian-gutierrez-bio.jpg",
-        topic: "LO QUE NADIE VE, TÚ LO PUEDES",
-        subtitle: "convertir en oportunidad",
-        quote: "Que el bosque en pie valga más que talado.",
-        points: [
-          {
-            title: "RONIN",
-            desc: "Marca peruana de calzado y biomateriales de caucho silvestre y fibras de la Amazonía."
-          },
-          {
-            title: "Impacto en la Amazonía",
-            desc: "Más de una década junto a familias shiringueras del río Pichis (Pasco), cerca de la Reserva Comunal El Sira."
-          },
-          {
-            title: "Reconocimientos",
-            desc: "YLAI Fellow 2016, profesor en UTEC y Gran Premio del Desafío Kunan 2026."
-          }
-        ]
-      },
-      {
-        id: "pedro-crisostomo",
-        name: "Pedro Crisóstomo",
-        role: "Docente PUCP y UTEC",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "MIÉ 2 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "2/12 | 4–5 PM",
-        avatar: "assets/speaker-pedro-crisostomo.jpg",
-        slideClass: "assets/bootcamp-slides/06-pedro-crisostomo-class.jpg",
-        slideBio: "assets/bootcamp-slides/07-pedro-crisostomo-bio.jpg",
-        topic: "SUPERINTELIGENCIA ARTIFICIAL",
-        subtitle: "Reflexionar, crear y competir en una nueva era",
-        quote: "Innovación digital con impacto social y de negocios.",
-        points: [
-          {
-            title: "Innovación digital",
-            desc: "Consultorías en sectores sociales y de negocios."
-          },
-          {
-            title: "Docente PUCP y UTEC",
-            desc: "Procesamiento de imágenes avanzadas con IA y decenas de tesistas en Mecatrónica y Biomédica."
-          },
-          {
-            title: "Fulbright 2009 · YLAI 2016",
-            desc: "Ingeniero Electrónico PUCP, maestría en Computer Science (U. de Illinois) y medallista en Olimpiadas de Matemáticas."
-          }
-        ]
-      },
-      {
-        id: "nataly-napanga",
-        name: "Nataly Napanga",
-        role: "Co-Directora · CEO Splendia",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "VIE 4 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "4/12 | 4–5 PM",
-        avatar: "assets/speaker-nataly-napanga.jpg",
-        slideClass: "assets/bootcamp-slides/08-nataly-napanga-class.jpg",
-        slideBio: "assets/bootcamp-slides/09-nataly-napanga-bio.jpg",
-        topic: "EMPRENDER EN SALUD",
-        subtitle: "Entre la vocación, la innovación y la sostenibilidad",
-        quote: "Investigación e innovación social para el bienestar.",
-        points: [
-          {
-            title: "Psicóloga e investigadora",
-            desc: "14 años de experiencia, 10 de ellos en atención a personas adultas mayores."
-          },
-          {
-            title: "Salud mental",
-            desc: "Fue jefa de Psicología del Instituto Nacional de Salud Mental y coordinadora de campo de la Primera Encuesta Nacional de Salud Mental."
-          },
-          {
-            title: "Splendia",
-            desc: "Fundadora: atención a adultos mayores con dificultades cognitivas, Alzheimer y otras demencias."
-          }
-        ]
-      },
-      {
-        id: "melanie-almeyda",
-        name: "Melanie Almeyda",
-        role: "Fundadora y CEO · Polyglot Map",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 7 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "7/12 | 4–5 PM",
-        avatar: "assets/speaker-melanie-almeyda.jpg",
-        slideClass: "assets/bootcamp-slides/10-melanie-almeyda-class.jpg",
-        slideBio: "assets/bootcamp-slides/11-melanie-almeyda-bio.jpg",
-        topic: "DE USUARIO A ARQUITECTO DE IA",
-        subtitle: "Automatiza procesos y escala tus oportunidades",
-        quote: "Idiomas, tecnología e innovación para oportunidades globales.",
-        points: [
-          {
-            title: "Polyglot Map",
-            desc: "Fundadora y CEO. Traductora e intérprete, docente universitaria y autora de «Conquista Idiomas con PNL»."
-          },
-          {
-            title: "YLAI Fellow 2026 · Harvard",
-            desc: "Becaria del Gobierno de EE. UU. y alumni del Harvard Aspire Leaders Program 2025."
-          },
-          {
-            title: "Product Builder",
-            desc: "Estratega en UX/UI, EdTech y gamificación; políglota de cinco idiomas con +7 años en educación superior."
-          }
-        ]
-      },
-      {
-        id: "jorge-escalante",
-        name: "Jorge Escalante",
-        role: "Director & Cofundador · Protolab",
-        country: "El Salvador",
-        flag: "🇸🇻",
-        date: "MAR 8 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "8/12 | 4–5 PM",
-        avatar: "assets/speaker-jorge-escalante.jpg",
-        slideClass: "assets/bootcamp-slides/12-jorge-escalante-class.jpg",
-        slideBio: "assets/bootcamp-slides/13-jorge-escalante-bio.jpg",
-        topic: "MARKETING DIGITAL CON IA",
-        subtitle: "Potencia tu marketing: del caos al proceso",
-        quote: "De la creación de marca al marketing, con clientes en EE. UU.",
-        points: [
-          {
-            title: "Protolab",
-            desc: "Agencia que administra más de $70,000 anuales en inversión publicitaria en Meta Ads."
-          },
-          {
-            title: "Clientes en EE. UU.",
-            desc: "Exporta servicios a Nueva York, Nueva Jersey y Phoenix, de la creación de marca al marketing."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Seleccionado por el Departamento de Estado de EE. UU.; formado en Arizona State University."
-          }
-        ]
-      },
-      {
-        id: "andrea-vivas",
-        name: "Andrea Vivas",
-        role: "Fundadora · Bespoke Education",
-        country: "Venezuela",
-        flag: "🇻🇪",
-        date: "MIÉ 9 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "9/12 | 4–5 PM",
-        avatar: "assets/speaker-andrea-vivas.png",
-        slideClass: "assets/bootcamp-slides/14-andrea-vivas-class.jpg",
-        slideBio: "assets/bootcamp-slides/15-andrea-vivas-bio.jpg",
-        topic: "SMALL WORDS, BIG IMPACT",
-        subtitle: "Idiomas personalizados para oportunidades globales",
-        quote: "Idiomas personalizados para oportunidades sin fronteras.",
-        points: [
-          {
-            title: "Bespoke Education",
-            desc: "Fundadora y Directora General de una academia de idiomas venezolana 100% remota."
-          },
-          {
-            title: "Aprendizaje personalizado",
-            desc: "Desarrolla habilidades comunicativas para el mundo globalizado."
-          },
-          {
-            title: "Becaria YLAI 2026",
-            desc: "Promueve que el talento latinoamericano acceda a empleos remotos y oportunidades globales."
-          }
-        ]
-      },
-      {
-        id: "jefferson-avilez",
-        name: "Jefferson Avilez",
-        role: "Emprendedor · Educador",
-        country: "Ecuador",
-        flag: "🇪🇨",
-        date: "JUE 10 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "10/12 | 4–5 PM",
-        avatar: "assets/speaker-jefferson-avilez.jpg",
-        slideClass: "assets/bootcamp-slides/16-jefferson-avilez-class.jpg",
-        slideBio: "assets/bootcamp-slides/17-jefferson-avilez-bio.jpg",
-        topic: "UNLOCK YOUR ENGLISH",
-        subtitle: "Técnicas y estrategias para potenciar tu inglés",
-        quote: "Desde una ciudad pequeña, proyectos con visión global.",
-        points: [
-          {
-            title: "Mr. Jeff English",
-            desc: "Fundador y director de una academia de inglés en Babahoyo, Ecuador."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Programa del Departamento de Estado de EE. UU. · 1 de los 10 finalistas de una competencia internacional."
-          },
-          {
-            title: "YLAI Impact Grant",
-            desc: "Proyecto de lectura y storytelling en instituciones educativas."
-          }
-        ]
-      },
-      {
-        id: "clausura-utec",
-        name: "Clausura Presencial UTEC",
-        role: "Aula Magna · Universidad de Ingeniería y Tecnología",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "SÁB 19 DIC",
-        time: "8:00 A.M.",
-        badgeDate: "19/12 | 8:00 AM",
-        avatar: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideClass: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideBio: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        topic: "CLAUSURA PRESENCIAL EN UTEC",
-        subtitle: "Cierre Presencial Oficial del Bootcamp Lab",
-        quote: "Mini canastas navideñas para las primeras 20 personas que lleguen temprano y hayan asistido al Bootcamp Lab.",
-        points: [
-          {
-            title: "Lugar",
-            desc: "Aula Magna UTEC (Jirón Medrano Silva 165, Barranco, Lima, Perú)."
-          },
-          {
-            title: "Fecha y Hora",
-            desc: "Sábado 19 de diciembre · 8:00 a. m. puntual."
-          },
-          {
-            title: "Sorpresas & Certificación",
-            desc: "Mini canastas navideñas para los primeros 20 asistentes y entrega oficial de certificaciones."
-          }
-        ]
-      }
-    ];
-
-    let currentBootcampIndex = 0;
-    let currentBootcampSlideMode = 'class'; // 'class' or 'bio'
-
-    function renderBootcampModalContent() {
-      const speaker = bootcampSpeakersData[currentBootcampIndex];
-      if (!speaker) return;
-
-      const body = document.getElementById('bootcampModalBody');
-      const tabs = document.getElementById('bootcampModalThumbnails');
-      if (!body || !tabs) return;
-
-      // Render top thumbnail tabs
-      tabs.innerHTML = bootcampSpeakersData.map((s, idx) => {
-        const isActive = idx === currentBootcampIndex;
-        const activeClass = isActive 
-          ? 'border-amber-400 bg-amber-500/20 text-white shadow-md shadow-amber-500/20' 
-          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08]';
-        return `
-          <button type="button" onclick="openBootcampModal(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-xl border ${activeClass} flex items-center gap-2 text-left transition-all cursor-pointer">
-            <img src="${s.avatar}" class="w-7 h-7 rounded-lg object-cover border border-white/20 shrink-0" alt="${s.name}" />
-            <div class="min-w-0">
-              <span class="text-[10px] font-mono font-bold block truncate ${isActive ? 'text-amber-300' : 'text-slate-300'}">${s.badgeDate}</span>
-              <span class="text-[11px] font-bold block truncate max-w-[100px] sm:max-w-[120px]">${s.name}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      // Auto-scroll active tab into view
-      const activeBtn = tabs.children[currentBootcampIndex];
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-
-      // Check if viewing Clausura UTEC
-      const isClausura = speaker.id === 'clausura-utec';
-      const activeSlideSrc = (currentBootcampSlideMode === 'bio' && !isClausura) ? speaker.slideBio : speaker.slideClass;
-
-      const slideToggleHtml = isClausura ? '' : `
-        <div class="flex items-center justify-center gap-2 mb-3">
-          <button type="button" onclick="switchBootcampSlideMode('class')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'class' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Master Class</span>
-          </button>
-          <button type="button" onclick="switchBootcampSlideMode('bio')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'bio' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Sobre el Ponente</span>
-          </button>
-        </div>
-      `;
-
-      body.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          <!-- Graphic Slide Viewer (Col 1: 5 cols on lg) -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            ${slideToggleHtml}
-            <div class="relative w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl shadow-blue-950 bg-slate-950 group">
-              <img id="bootcampSlideMainImg" src="${activeSlideSrc}" alt="${speaker.topic}" class="w-full h-auto object-contain transition-all duration-300 group-hover:scale-[1.01]" />
-              <a href="${activeSlideSrc}" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-300 border border-white/20 flex items-center gap-1 hover:brightness-125 transition-all">
-                <i data-lucide="maximize-2" class="w-3 h-3"></i> Ver tamaño completo
-              </a>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">
-              Material oficial del programa presentado por Polyglot Map &amp; Splendia
-            </p>
-          </div>
-
-          <!-- Structured Details & Bio (Col 2: 7 cols on lg) -->
-          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
-            <div>
-              <!-- Date, Time and Tags -->
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-md">
-                  ${speaker.date} • ${speaker.time}
-                </span>
-                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-bold text-xs flex items-center gap-1.5">
-                  <span class="text-sm">${speaker.flag}</span> ${speaker.country}
-                </span>
-                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-mono font-semibold uppercase">
-                  ${isClausura ? 'PRESENCIAL EN UTEC' : 'EN VIVO • 100% VIRTUAL'}
-                </span>
-              </div>
-
-              <!-- Speaker Header with avatar -->
-              <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-4">
-                <img src="${speaker.avatar}" alt="${speaker.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shrink-0" />
-                <div class="min-w-0">
-                  <h3 class="text-xl sm:text-2xl font-black text-white truncate">${speaker.name}</h3>
-                  <p class="text-xs sm:text-sm text-amber-300 font-bold truncate">${speaker.role}</p>
-                </div>
-              </div>
-
-              <!-- Master Class Title -->
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-900/40 via-indigo-950/40 to-slate-900/40 border border-blue-500/30 mb-4">
-                <span class="text-[10px] font-mono uppercase font-black tracking-widest text-amber-400 block mb-1">
-                  ${isClausura ? 'CIERRE PRESENCIAL OFICIAL' : 'MASTER CLASS'}
-                </span>
-                <h4 class="text-lg sm:text-2xl font-black text-white leading-tight">${speaker.topic}</h4>
-                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">${speaker.subtitle}</p>
-              </div>
-
-              <!-- 3 Key Takeaways -->
-              <div class="space-y-2.5 mb-5">
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>Puntos Clave &amp; Trayectoria</span>
-                </h5>
-                ${speaker.points.map((p, idx) => `
-                  <div class="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-colors flex items-start gap-3">
-                    <div class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5 shadow">
-                      ${idx + 1}
-                    </div>
-                    <div class="min-w-0">
-                      <strong class="text-xs font-bold text-white block mb-0.5">${p.title}</strong>
-                      <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-
-              <!-- Slogan / Takeaway Banner -->
-              <div class="p-3.5 rounded-xl bg-blue-950/70 border border-blue-500/40 flex items-center gap-3">
-                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 shrink-0"></i>
-                <p class="text-xs sm:text-sm font-bold text-amber-200 italic">“${speaker.quote}”</p>
-              </div>
-            </div>
-
-            <!-- Modal Action Buttons -->
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm text-center shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                <i data-lucide="ticket" class="w-4 h-4 text-slate-950"></i>
-                <span>Regístrate Gratis en Lu.ma</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="assets/programa-bootcamp-lab-2026.pdf" download="Programa-Bootcamp-Lab-2026.pdf" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/15 transition-all flex items-center gap-2">
-                <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
-                <span class="hidden sm:inline">Descargar PDF</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      `;
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openBootcampModal(index = 0) {
-      currentBootcampIndex = index;
-      currentBootcampSlideMode = 'class';
-
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      renderBootcampModalContent();
-
-      // Show modal
-      backdrop.classList.remove('opacity-0', 'pointer-events-none');
-      backdrop.classList.add('opacity-100');
-      modal.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.add('opacity-100', 'scale-100');
-
-      document.body.style.overflow = 'hidden';
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeBootcampModal() {
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      backdrop.classList.add('opacity-0', 'pointer-events-none');
-      backdrop.classList.remove('opacity-100');
-      modal.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.remove('opacity-100', 'scale-100');
-
-      document.body.style.overflow = '';
-    }
-
-    function switchBootcampSlideMode(mode) {
-      currentBootcampSlideMode = mode;
-      renderBootcampModalContent();
-    }
-
-    function prevBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex - 1 + bootcampSpeakersData.length) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    function nextBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex + 1) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    // Global keyboard listener for modal
-    document.addEventListener('keydown', function(e) {
-      const modal = document.getElementById('bootcampModal');
-      if (!modal || modal.classList.contains('pointer-events-none')) return;
-
-      if (e.key === 'Escape') {
-        closeBootcampModal();
-      } else if (e.key === 'ArrowLeft') {
-        prevBootcampSpeaker();
-      } else if (e.key === 'ArrowRight') {
-        nextBootcampSpeaker();
-      }
-    });
-
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -1542,497 +72,7 @@
         }
       }
     }
-  
-
-    /* ==========================================================================
-       BOOTCAMP LAB PONENTES & MASTER CLASSES CONTROLLER
-       ========================================================================== */
-    const bootcampSpeakersData = [
-      {
-        id: "karla-calderon",
-        name: "Karla Calderón",
-        role: "CEO de PAKUCHA • Bióloga marina",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "30/11 | 4–5 PM",
-        avatar: "assets/speaker-karla-calderon.jpg",
-        slideClass: "assets/bootcamp-slides/02-karla-calderon-class.jpg",
-        slideBio: "assets/bootcamp-slides/03-karla-calderon-bio.jpg",
-        topic: "EMPRENDIMIENTO AZUL",
-        subtitle: "Retos y oportunidades",
-        quote: "Ciencia e innovación al servicio de la pesca artesanal.",
-        points: [
-          {
-            title: "Bióloga marina · YLAI 2024",
-            desc: "Magíster en Ecología Marina, especializada en proyectos de innovación e I+D+E en ciencias del mar."
-          },
-          {
-            title: "Proyecto Humboldt II · PNUD",
-            desc: "Especialista en Diversificación Productiva, Seguridad e Inocuidad Alimentaria en Perú."
-          },
-          {
-            title: "Pesca artesanal",
-            desc: "Impulsa el valor agregado de recursos hidrobiológicos con comunidades de Pisco, Marcona y Atico."
-          }
-        ]
-      },
-      {
-        id: "cristian-gutierrez",
-        name: "Cristian Gutiérrez",
-        role: "Fundador & CEO · RONIN",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 30 NOV",
-        time: "4:30 P.M.",
-        badgeDate: "30/11 | 4:30 PM",
-        avatar: "assets/speaker-cristian-gutierrez.jpg",
-        slideClass: "assets/bootcamp-slides/04-cristian-gutierrez-class.jpg",
-        slideBio: "assets/bootcamp-slides/05-cristian-gutierrez-bio.jpg",
-        topic: "LO QUE NADIE VE, TÚ LO PUEDES",
-        subtitle: "convertir en oportunidad",
-        quote: "Que el bosque en pie valga más que talado.",
-        points: [
-          {
-            title: "RONIN",
-            desc: "Marca peruana de calzado y biomateriales de caucho silvestre y fibras de la Amazonía."
-          },
-          {
-            title: "Impacto en la Amazonía",
-            desc: "Más de una década junto a familias shiringueras del río Pichis (Pasco), cerca de la Reserva Comunal El Sira."
-          },
-          {
-            title: "Reconocimientos",
-            desc: "YLAI Fellow 2016, profesor en UTEC y Gran Premio del Desafío Kunan 2026."
-          }
-        ]
-      },
-      {
-        id: "pedro-crisostomo",
-        name: "Pedro Crisóstomo",
-        role: "Docente PUCP y UTEC",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "MIÉ 2 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "2/12 | 4–5 PM",
-        avatar: "assets/speaker-pedro-crisostomo.jpg",
-        slideClass: "assets/bootcamp-slides/06-pedro-crisostomo-class.jpg",
-        slideBio: "assets/bootcamp-slides/07-pedro-crisostomo-bio.jpg",
-        topic: "SUPERINTELIGENCIA ARTIFICIAL",
-        subtitle: "Reflexionar, crear y competir en una nueva era",
-        quote: "Innovación digital con impacto social y de negocios.",
-        points: [
-          {
-            title: "Innovación digital",
-            desc: "Consultorías en sectores sociales y de negocios."
-          },
-          {
-            title: "Docente PUCP y UTEC",
-            desc: "Procesamiento de imágenes avanzadas con IA y decenas de tesistas en Mecatrónica y Biomédica."
-          },
-          {
-            title: "Fulbright 2009 · YLAI 2016",
-            desc: "Ingeniero Electrónico PUCP, maestría en Computer Science (U. de Illinois) y medallista en Olimpiadas de Matemáticas."
-          }
-        ]
-      },
-      {
-        id: "nataly-napanga",
-        name: "Nataly Napanga",
-        role: "Co-Directora · CEO Splendia",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "VIE 4 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "4/12 | 4–5 PM",
-        avatar: "assets/speaker-nataly-napanga.jpg",
-        slideClass: "assets/bootcamp-slides/08-nataly-napanga-class.jpg",
-        slideBio: "assets/bootcamp-slides/09-nataly-napanga-bio.jpg",
-        topic: "EMPRENDER EN SALUD",
-        subtitle: "Entre la vocación, la innovación y la sostenibilidad",
-        quote: "Investigación e innovación social para el bienestar.",
-        points: [
-          {
-            title: "Psicóloga e investigadora",
-            desc: "14 años de experiencia, 10 de ellos en atención a personas adultas mayores."
-          },
-          {
-            title: "Salud mental",
-            desc: "Fue jefa de Psicología del Instituto Nacional de Salud Mental y coordinadora de campo de la Primera Encuesta Nacional de Salud Mental."
-          },
-          {
-            title: "Splendia",
-            desc: "Fundadora: atención a adultos mayores con dificultades cognitivas, Alzheimer y otras demencias."
-          }
-        ]
-      },
-      {
-        id: "melanie-almeyda",
-        name: "Melanie Almeyda",
-        role: "Fundadora y CEO · Polyglot Map",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "LUN 7 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "7/12 | 4–5 PM",
-        avatar: "assets/speaker-melanie-almeyda.jpg",
-        slideClass: "assets/bootcamp-slides/10-melanie-almeyda-class.jpg",
-        slideBio: "assets/bootcamp-slides/11-melanie-almeyda-bio.jpg",
-        topic: "DE USUARIO A ARQUITECTO DE IA",
-        subtitle: "Automatiza procesos y escala tus oportunidades",
-        quote: "Idiomas, tecnología e innovación para oportunidades globales.",
-        points: [
-          {
-            title: "Polyglot Map",
-            desc: "Fundadora y CEO. Traductora e intérprete, docente universitaria y autora de «Conquista Idiomas con PNL»."
-          },
-          {
-            title: "YLAI Fellow 2026 · Harvard",
-            desc: "Becaria del Gobierno de EE. UU. y alumni del Harvard Aspire Leaders Program 2025."
-          },
-          {
-            title: "Product Builder",
-            desc: "Estratega en UX/UI, EdTech y gamificación; políglota de cinco idiomas con +7 años en educación superior."
-          }
-        ]
-      },
-      {
-        id: "jorge-escalante",
-        name: "Jorge Escalante",
-        role: "Director & Cofundador · Protolab",
-        country: "El Salvador",
-        flag: "🇸🇻",
-        date: "MAR 8 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "8/12 | 4–5 PM",
-        avatar: "assets/speaker-jorge-escalante.jpg",
-        slideClass: "assets/bootcamp-slides/12-jorge-escalante-class.jpg",
-        slideBio: "assets/bootcamp-slides/13-jorge-escalante-bio.jpg",
-        topic: "MARKETING DIGITAL CON IA",
-        subtitle: "Potencia tu marketing: del caos al proceso",
-        quote: "De la creación de marca al marketing, con clientes en EE. UU.",
-        points: [
-          {
-            title: "Protolab",
-            desc: "Agencia que administra más de $70,000 anuales en inversión publicitaria en Meta Ads."
-          },
-          {
-            title: "Clientes en EE. UU.",
-            desc: "Exporta servicios a Nueva York, Nueva Jersey y Phoenix, de la creación de marca al marketing."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Seleccionado por el Departamento de Estado de EE. UU.; formado en Arizona State University."
-          }
-        ]
-      },
-      {
-        id: "andrea-vivas",
-        name: "Andrea Vivas",
-        role: "Fundadora · Bespoke Education",
-        country: "Venezuela",
-        flag: "🇻🇪",
-        date: "MIÉ 9 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "9/12 | 4–5 PM",
-        avatar: "assets/speaker-andrea-vivas.png",
-        slideClass: "assets/bootcamp-slides/14-andrea-vivas-class.jpg",
-        slideBio: "assets/bootcamp-slides/15-andrea-vivas-bio.jpg",
-        topic: "SMALL WORDS, BIG IMPACT",
-        subtitle: "Idiomas personalizados para oportunidades globales",
-        quote: "Idiomas personalizados para oportunidades sin fronteras.",
-        points: [
-          {
-            title: "Bespoke Education",
-            desc: "Fundadora y Directora General de una academia de idiomas venezolana 100% remota."
-          },
-          {
-            title: "Aprendizaje personalizado",
-            desc: "Desarrolla habilidades comunicativas para el mundo globalizado."
-          },
-          {
-            title: "Becaria YLAI 2026",
-            desc: "Promueve que el talento latinoamericano acceda a empleos remotos y oportunidades globales."
-          }
-        ]
-      },
-      {
-        id: "jefferson-avilez",
-        name: "Jefferson Avilez",
-        role: "Emprendedor · Educador",
-        country: "Ecuador",
-        flag: "🇪🇨",
-        date: "JUE 10 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "10/12 | 4–5 PM",
-        avatar: "assets/speaker-jefferson-avilez.jpg",
-        slideClass: "assets/bootcamp-slides/16-jefferson-avilez-class.jpg",
-        slideBio: "assets/bootcamp-slides/17-jefferson-avilez-bio.jpg",
-        topic: "UNLOCK YOUR ENGLISH",
-        subtitle: "Técnicas y estrategias para potenciar tu inglés",
-        quote: "Desde una ciudad pequeña, proyectos con visión global.",
-        points: [
-          {
-            title: "Mr. Jeff English",
-            desc: "Fundador y director de una academia de inglés en Babahoyo, Ecuador."
-          },
-          {
-            title: "YLAI 2026",
-            desc: "Programa del Departamento de Estado de EE. UU. · 1 de los 10 finalistas de una competencia internacional."
-          },
-          {
-            title: "YLAI Impact Grant",
-            desc: "Proyecto de lectura y storytelling en instituciones educativas."
-          }
-        ]
-      },
-      {
-        id: "clausura-utec",
-        name: "Clausura Presencial UTEC",
-        role: "Aula Magna · Universidad de Ingeniería y Tecnología",
-        country: "Perú",
-        flag: "🇵🇪",
-        date: "SÁB 19 DIC",
-        time: "8:00 A.M.",
-        badgeDate: "19/12 | 8:00 AM",
-        avatar: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideClass: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        slideBio: "assets/bootcamp-slides/18-clausura-utec.jpg",
-        topic: "CLAUSURA PRESENCIAL EN UTEC",
-        subtitle: "Cierre Presencial Oficial del Bootcamp Lab",
-        quote: "Mini canastas navideñas para las primeras 20 personas que lleguen temprano y hayan asistido al Bootcamp Lab.",
-        points: [
-          {
-            title: "Lugar",
-            desc: "Aula Magna UTEC (Jirón Medrano Silva 165, Barranco, Lima, Perú)."
-          },
-          {
-            title: "Fecha y Hora",
-            desc: "Sábado 19 de diciembre · 8:00 a. m. puntual."
-          },
-          {
-            title: "Sorpresas & Certificación",
-            desc: "Mini canastas navideñas para los primeros 20 asistentes y entrega oficial de certificaciones."
-          }
-        ]
-      }
-    ];
-
-    let currentBootcampIndex = 0;
-    let currentBootcampSlideMode = 'class'; // 'class' or 'bio'
-
-    function renderBootcampModalContent() {
-      const speaker = bootcampSpeakersData[currentBootcampIndex];
-      if (!speaker) return;
-
-      const body = document.getElementById('bootcampModalBody');
-      const tabs = document.getElementById('bootcampModalThumbnails');
-      if (!body || !tabs) return;
-
-      // Render top thumbnail tabs
-      tabs.innerHTML = bootcampSpeakersData.map((s, idx) => {
-        const isActive = idx === currentBootcampIndex;
-        const activeClass = isActive 
-          ? 'border-amber-400 bg-amber-500/20 text-white shadow-md shadow-amber-500/20' 
-          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08]';
-        return `
-          <button type="button" onclick="openBootcampModal(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-xl border ${activeClass} flex items-center gap-2 text-left transition-all cursor-pointer">
-            <img src="${s.avatar}" class="w-7 h-7 rounded-lg object-cover border border-white/20 shrink-0" alt="${s.name}" />
-            <div class="min-w-0">
-              <span class="text-[10px] font-mono font-bold block truncate ${isActive ? 'text-amber-300' : 'text-slate-300'}">${s.badgeDate}</span>
-              <span class="text-[11px] font-bold block truncate max-w-[100px] sm:max-w-[120px]">${s.name}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      // Auto-scroll active tab into view
-      const activeBtn = tabs.children[currentBootcampIndex];
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-
-      // Check if viewing Clausura UTEC
-      const isClausura = speaker.id === 'clausura-utec';
-      const activeSlideSrc = (currentBootcampSlideMode === 'bio' && !isClausura) ? speaker.slideBio : speaker.slideClass;
-
-      const slideToggleHtml = isClausura ? '' : `
-        <div class="flex items-center justify-center gap-2 mb-3">
-          <button type="button" onclick="switchBootcampSlideMode('class')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'class' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Master Class</span>
-          </button>
-          <button type="button" onclick="switchBootcampSlideMode('bio')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${currentBootcampSlideMode === 'bio' ? 'bg-amber-400 text-slate-950 shadow-md font-black' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'}">
-            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-            <span>Diapositiva Sobre el Ponente</span>
-          </button>
-        </div>
-      `;
-
-      body.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          <!-- Graphic Slide Viewer (Col 1: 5 cols on lg) -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            ${slideToggleHtml}
-            <div class="relative w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden border-2 border-amber-400/50 shadow-2xl shadow-blue-950 bg-slate-950 group">
-              <img id="bootcampSlideMainImg" src="${activeSlideSrc}" alt="${speaker.topic}" class="w-full h-auto object-contain transition-all duration-300 group-hover:scale-[1.01]" />
-              <a href="${activeSlideSrc}" target="_blank" rel="noopener noreferrer" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-bold text-amber-300 border border-white/20 flex items-center gap-1 hover:brightness-125 transition-all">
-                <i data-lucide="maximize-2" class="w-3 h-3"></i> Ver tamaño completo
-              </a>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2 text-center">
-              Material oficial del programa presentado por Polyglot Map &amp; Splendia
-            </p>
-          </div>
-
-          <!-- Structured Details & Bio (Col 2: 7 cols on lg) -->
-          <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
-            <div>
-              <!-- Date, Time and Tags -->
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-md">
-                  ${speaker.date} • ${speaker.time}
-                </span>
-                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 font-bold text-xs flex items-center gap-1.5">
-                  <span class="text-sm">${speaker.flag}</span> ${speaker.country}
-                </span>
-                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-mono font-semibold uppercase">
-                  ${isClausura ? 'PRESENCIAL EN UTEC' : 'EN VIVO • 100% VIRTUAL'}
-                </span>
-              </div>
-
-              <!-- Speaker Header with avatar -->
-              <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-4">
-                <img src="${speaker.avatar}" alt="${speaker.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shrink-0" />
-                <div class="min-w-0">
-                  <h3 class="text-xl sm:text-2xl font-black text-white truncate">${speaker.name}</h3>
-                  <p class="text-xs sm:text-sm text-amber-300 font-bold truncate">${speaker.role}</p>
-                </div>
-              </div>
-
-              <!-- Master Class Title -->
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-900/40 via-indigo-950/40 to-slate-900/40 border border-blue-500/30 mb-4">
-                <span class="text-[10px] font-mono uppercase font-black tracking-widest text-amber-400 block mb-1">
-                  ${isClausura ? 'CIERRE PRESENCIAL OFICIAL' : 'MASTER CLASS'}
-                </span>
-                <h4 class="text-lg sm:text-2xl font-black text-white leading-tight">${speaker.topic}</h4>
-                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">${speaker.subtitle}</p>
-              </div>
-
-              <!-- 3 Key Takeaways -->
-              <div class="space-y-2.5 mb-5">
-                <h5 class="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <i data-lucide="check-circle" class="w-3.5 h-3.5 text-amber-400"></i>
-                  <span>Puntos Clave &amp; Trayectoria</span>
-                </h5>
-                ${speaker.points.map((p, idx) => `
-                  <div class="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-colors flex items-start gap-3">
-                    <div class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5 shadow">
-                      ${idx + 1}
-                    </div>
-                    <div class="min-w-0">
-                      <strong class="text-xs font-bold text-white block mb-0.5">${p.title}</strong>
-                      <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-
-              <!-- Slogan / Takeaway Banner -->
-              <div class="p-3.5 rounded-xl bg-blue-950/70 border border-blue-500/40 flex items-center gap-3">
-                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 shrink-0"></i>
-                <p class="text-xs sm:text-sm font-bold text-amber-200 italic">“${speaker.quote}”</p>
-              </div>
-            </div>
-
-            <!-- Modal Action Buttons -->
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm text-center shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                <i data-lucide="ticket" class="w-4 h-4 text-slate-950"></i>
-                <span>Regístrate Gratis en Lu.ma</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="assets/programa-bootcamp-lab-2026.pdf" download="Programa-Bootcamp-Lab-2026.pdf" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/15 transition-all flex items-center gap-2">
-                <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
-                <span class="hidden sm:inline">Descargar PDF</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      `;
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openBootcampModal(index = 0) {
-      currentBootcampIndex = index;
-      currentBootcampSlideMode = 'class';
-
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      renderBootcampModalContent();
-
-      // Show modal
-      backdrop.classList.remove('opacity-0', 'pointer-events-none');
-      backdrop.classList.add('opacity-100');
-      modal.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.add('opacity-100', 'scale-100');
-
-      document.body.style.overflow = 'hidden';
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeBootcampModal() {
-      const modal = document.getElementById('bootcampModal');
-      const backdrop = document.getElementById('bootcampModalBackdrop');
-      if (!modal || !backdrop) return;
-
-      backdrop.classList.add('opacity-0', 'pointer-events-none');
-      backdrop.classList.remove('opacity-100');
-      modal.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
-      modal.classList.remove('opacity-100', 'scale-100');
-
-      document.body.style.overflow = '';
-    }
-
-    function switchBootcampSlideMode(mode) {
-      currentBootcampSlideMode = mode;
-      renderBootcampModalContent();
-    }
-
-    function prevBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex - 1 + bootcampSpeakersData.length) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    function nextBootcampSpeaker() {
-      currentBootcampIndex = (currentBootcampIndex + 1) % bootcampSpeakersData.length;
-      currentBootcampSlideMode = 'class';
-      renderBootcampModalContent();
-    }
-
-    // Global keyboard listener for modal
-    document.addEventListener('keydown', function(e) {
-      const modal = document.getElementById('bootcampModal');
-      if (!modal || modal.classList.contains('pointer-events-none')) return;
-
-      if (e.key === 'Escape') {
-        closeBootcampModal();
-      } else if (e.key === 'ArrowLeft') {
-        prevBootcampSpeaker();
-      } else if (e.key === 'ArrowRight') {
-        nextBootcampSpeaker();
-      }
-    });
-
-</script>
+  </script>
 
   <style>
     /* Estilos Polyglot Map oficiales */
@@ -2689,6 +729,12 @@
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">Inversión Ángel</span>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">Triple Impacto</span>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/30">Acompañamiento 1:1</span>
+              </div>
+              <div class="pt-2">
+                <button type="button" onclick="showTab('bootcamp', true)" class="text-xs text-amber-300 hover:text-amber-200 font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer group">
+                  <span>Ver Master Classes &amp; Ponentes</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
               </div>
             </div>
           </div>
@@ -3459,6 +1505,921 @@
     <section id="agenda" class="py-24 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i> Cronograma Oficial
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Agenda del Forum
+          </h2>
+          <p class="mt-4 text-slate-400 text-base">
+            Sábado 7 de noviembre de 2026 • 3 horas intensivas de contenido de alto valor y conexiones directas.
+          </p>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="max-w-4xl mx-auto space-y-4">
+
+          <!-- 4:00 - 4:10 -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-slate-800/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-slate-700">
+                <span class="text-xs font-bold text-white font-mono block">4:00 – 4:10</span>
+                <span class="text-[10px] text-slate-400">10 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">APERTURA</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Bienvenida e Inauguración Oficial</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Presentación institucional de Polyglot Map, YLAI Community y objetivos del encuentro.
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-slate-400 self-start sm:self-center bg-white/[0.05] px-3 py-1 rounded-full border border-white/5">
+              Plenaria
+            </span>
+          </div>
+
+          <!-- 4:10 - 4:25 -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-indigo-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-indigo-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-indigo-800">
+                <span class="text-xs font-bold text-indigo-300 font-mono block">4:10 – 4:25</span>
+                <span class="text-[10px] text-indigo-400">15 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-indigo-400 uppercase tracking-wider">KEYNOTE MAGISTRAL</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Empowering talent. Unlocking global opportunities.</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Por <strong>Melanie Almeyda</strong> (Polyglot Map) & <strong>Nataly Napanga</strong> (SPLENDIA) — YLAI Fellows 2026.
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-indigo-300 font-semibold self-start sm:self-center bg-indigo-500/20 px-3 py-1 rounded-full border border-indigo-500/30">
+              Keynote
+            </span>
+          </div>
+
+          <!-- 4:25 - 4:50 (SPECIAL CEO SESSION) -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-amber-400 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-amber-500/10 via-slate-900/60 to-slate-900/40 shadow-xl shadow-amber-500/5">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-amber-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-amber-700/80">
+                <span class="text-xs font-bold text-amber-300 font-mono block">4:25 – 4:50</span>
+                <span class="text-[10px] text-amber-400">25 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="crown" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> MASTER CLASS • SPECIAL CEO SESSION
+                </span>
+                <h4 class="text-base sm:text-lg font-black text-white mt-0.5">SPECIAL CEO SESSION — BUSINESS LEADERSHIP</h4>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                  Master Class estelar de alta dirección: mentalidad fundadora, escalamiento regional, toma de decisiones estratégicas y resiliencia en el liderazgo empresarial.<br/>
+                  <span class="text-slate-400">Speaker Invitado</span>
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-amber-300 font-bold self-start sm:self-center bg-amber-500/20 px-3.5 py-1.5 rounded-full border border-amber-400/40 shadow-sm shadow-amber-500/20 whitespace-nowrap">
+              ⭐ Master Class
+            </span>
+          </div>
+
+          <!-- 4:50 - 5:20 (PANEL 1) -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-emerald-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-emerald-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-emerald-800">
+                <span class="text-xs font-bold text-emerald-300 font-mono block">4:50 – 5:20</span>
+                <span class="text-[10px] text-emerald-400">30 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">PANEL 1 • ÁREA 1</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Emprendimiento &amp; Negocios: “De la idea a la oportunidad”</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Validación en el mercado real, emprender con recursos limitados, modelos de innovación en LatAm y errores y aprendizajes sin filtro.<br/>
+                  <span class="text-slate-400">Speakers: Cristian Gutiérrez (Perú / RONIN), María Gracia Agurto (Perú / Golden Circle), Alfonso Rangel (Panamá / Incubadora 21).</span>
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-emerald-300 font-semibold self-start sm:self-center bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-500/30">
+              Panel Int.
+            </span>
+          </div>
+
+          <!-- 5:20 - 5:50 (PANEL 2) -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-purple-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-purple-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-purple-800">
+                <span class="text-xs font-bold text-purple-300 font-mono block">5:20 – 5:50</span>
+                <span class="text-[10px] text-purple-400">30 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-purple-400 uppercase tracking-wider">PANEL 2 • ÁREA 2</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Impacto &amp; Resiliencia: “Liderar para transformar con impacto y propósito”</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Modelos de negocio resilientes, proyectos duraderos, generación de empleo y aprovechamiento de recursos, y liderazgo con propósito.<br/>
+                  <span class="text-slate-400">Speakers: Natalia Bejar (Perú / Preservando), Elizabeth Javier (Perú / TITI Brand), Rosa Mabel Centurión (Paraguay / RC Consulting Group • La Tienda de Rosita).</span>
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-purple-300 font-semibold self-start sm:self-center bg-purple-500/20 px-3 py-1 rounded-full border border-purple-500/30">
+              Panel
+            </span>
+          </div>
+
+          <!-- 5:50 - 6:15 (SPECIAL CEO SESSION 2) -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-amber-400 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-amber-500/10 via-slate-900/60 to-slate-900/40 shadow-xl shadow-amber-500/5">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-amber-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-amber-700/80">
+                <span class="text-xs font-bold text-amber-300 font-mono block">5:50 – 6:15</span>
+                <span class="text-[10px] text-amber-400">25 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="crown" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> MASTER CLASS • SPECIAL CEO SESSION
+                </span>
+                <h4 class="text-base sm:text-lg font-black text-white mt-0.5">SPECIAL CEO SESSION — BUSINESS LEADERSHIP: CONVERSIÓN EN LA WEB &amp; GROWTH MARKETING</h4>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                  Master Class de alto rendimiento: la ciencia de convertir tráfico digital en clientes fieles y facturación real. Optimización de embudos (CRO), psicología de compra en línea, métricas clave y tácticas de marketing digital para escalar en mercados competitivos.<br/>
+                  <span class="text-slate-400">Speaker Invitado</span>
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-amber-300 font-bold self-start sm:self-center bg-amber-500/20 px-3.5 py-1.5 rounded-full border border-amber-400/40 shadow-sm shadow-amber-500/20 whitespace-nowrap">
+              ⭐ Master Class
+            </span>
+          </div>
+
+          <!-- 6:15 - 6:45 (PANEL 3) -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-cyan-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-cyan-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-cyan-800">
+                <span class="text-xs font-bold text-cyan-300 font-mono block">5:50 – 6:20</span>
+                <span class="text-[10px] text-cyan-400">30 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-cyan-400 uppercase tracking-wider">PANEL 3 • ÁREA 3</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Innovación Digital &amp; Habilidades del Futuro: “La tecnología no reemplaza al talento. Lo potencia.”</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Transformación digital aplicada al trabajo y emprendimiento, superinteligencia, automatización y nuevas habilidades para el mercado global.<br/>
+                  <span class="text-slate-400">Speakers: Luis Avellán (Costa Rica / Farmacia Británica), Jorge Escalante (El Salvador / Protolab Agency), Roberto Romero (Venezuela / Multipro Web Studio), Kineret Rivera Santibáñez (México / Mapa Fuimos Todos).</span>
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-cyan-300 font-semibold self-start sm:self-center bg-cyan-500/20 px-3 py-1 rounded-full border border-cyan-500/30">
+              Panel
+            </span>
+          </div>
+
+          <!-- 6:20 - 6:50 (PANEL 4) -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-amber-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-amber-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-amber-800">
+                <span class="text-xs font-bold text-amber-300 font-mono block">6:20 – 6:50</span>
+                <span class="text-[10px] text-amber-400">30 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">PANEL 4 • ÁREA 4</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Empleabilidad &amp; Talento Global: “Convierte tu talento en oportunidades globales”</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Empleabilidad remota e internacional, marca personal en LinkedIn, idiomas como acelerador y estrategias para conectar con empresas en el exterior.<br/>
+                  <span class="text-slate-400">Speakers: José Mendoza (Bolivia / Trabajito.com), Andrea Vivas (Venezuela / Bespoke Education), Gabriela Gaitán (Perú / Parlare).</span>
+                </p>
+              </div>
+            </div>
+            <span class="text-xs text-amber-300 font-semibold self-start sm:self-center bg-amber-500/20 px-3 py-1 rounded-full border border-amber-500/30">
+              Panel
+            </span>
+          </div>
+
+          <!-- 6:50 - 7:00 -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-amber-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-amber-500/10">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="bg-amber-950/80 px-3 py-2 rounded-xl text-center min-w-[110px] shrink-0 border border-amber-700">
+                <span class="text-xs font-bold text-amber-300 font-mono block">6:50 – 7:00</span>
+                <span class="text-[10px] text-amber-400">10 minutos</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">CIERRE ESTRATÉGICO</span>
+                <h4 class="text-base sm:text-lg font-bold text-white">Cierre Estelar + Convocatoria Oficial OPPORTUNEUR BOOTCAMP LAB</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  “Hoy conectamos talento. En el Bootcamp Lab vamos a convertir esas conexiones en oportunidades.”
+                </p>
+                <div class="mt-3">
+                  <button type="button" onclick="showTab('bootcamp', true); openBootcampModal(0);" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer border border-amber-300/60">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-950"></i>
+                    <span>Ver Bootcamp Lab &amp; 8 Ponentes</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <span class="text-xs text-amber-300 font-bold self-start sm:self-center bg-amber-500/25 px-3 py-1 rounded-full border border-amber-500/40">
+              Lanzamiento
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    </div>
+
+<div id="tab-speakers" class="tab-pane hidden">
+<!-- ==================== SPEAKERS & PANELISTS ==================== -->
+    <section id="speakers" class="py-24 bg-polyglot-deep/40 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> Red de Referentes
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Speakers & Panelistas
+          </h2>
+          <p class="mt-4 text-slate-400 text-base">
+            Conoce a los líderes, fundadores y YLAI Alumni que compartirán sus experiencias, herramientas y redes de contacto durante el Forum.
+          </p>
+
+          <!-- Filter Tabs -->
+          <div class="flex items-center justify-center gap-2 mt-8 flex-wrap">
+            <button class="speaker-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-600/30" data-filter="all">
+              Todos los Speakers
+            </button>
+            <button class="speaker-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all glass-card text-amber-300 hover:text-white border border-amber-500/30 bg-amber-500/10 shadow-sm shadow-amber-500/20" data-filter="special">
+              ⭐ Invitados Especiales
+            </button>
+            <button class="speaker-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-card text-slate-300 hover:text-white" data-filter="leaders">
+              ⭐ Dirección del Forum
+            </button>
+            <button class="speaker-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-card text-slate-300 hover:text-white" data-filter="peru">
+              🇵🇪 Perú
+            </button>
+            <button class="speaker-filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all glass-card text-slate-300 hover:text-white" data-filter="international">
+              🌎 Internacional (LatAm)
+            </button>
+          </div>
+        </div>
+
+        <!-- Speakers Grid (Peru Business Fest Exact Style) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6" id="speakersGrid">
+
+          <!-- 1. Melanie Almeyda (Directora General del Evento / Invitada Especial / Perú) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border-2 border-amber-400/90 shadow-xl shadow-amber-500/20 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/35 hover:-translate-y-2"
+               data-category="special leaders peru all"
+               onclick="openSpeakerSideDrawer('melanie-almeyda')">
+            <img src="assets/speaker-melanie-almeyda.jpg" alt="Melanie Almeyda - Directora General del Evento" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1 rounded-full bg-amber-500/30 text-amber-300 border border-amber-400/60 backdrop-blur-md shadow-md">
+                <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i> CEO - POLYGLOT MAP
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-amber-300 transition-colors drop-shadow-md">
+                MELANIE ALMEYDA
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                CEO - Polyglot Map • Directora General
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-amber-300/90 pt-2 border-t border-white/20">
+                <span>Keynote Speaker • Fundadora</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Cristian Gutiérrez (Invitado Especial / RONIN / Perú) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border-2 border-amber-400/90 shadow-xl shadow-amber-500/20 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/35 hover:-translate-y-2"
+               data-category="special peru all"
+               onclick="openSpeakerSideDrawer('cristian-gutierrez')">
+            <img src="assets/speaker-cristian-gutierrez.jpg" alt="Cristian Gutiérrez - RONIN" class="absolute inset-0 w-full h-full object-cover object-[53%_15%] scale-110 translate-y-3.5 group-hover:scale-115 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1 rounded-full bg-amber-500/30 text-amber-300 border border-amber-400/60 backdrop-blur-md shadow-md">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i> INVITADO ESPECIAL
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-amber-300 transition-colors drop-shadow-md">
+                CRISTIAN GUTIÉRREZ
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Fundador & CEO RONIN • Profesor UTEC
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-amber-300/90 pt-2 border-t border-white/20">
+                <span>🏆 Ganador Desafío Kunan 2026</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. María Gracia Agurto (Invitada Especial / Golden Circle / Perú) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border-2 border-amber-400/90 shadow-xl shadow-amber-500/20 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/35 hover:-translate-y-2"
+               data-category="special peru all"
+               onclick="openSpeakerSideDrawer('maria-gracia')">
+            <img src="assets/speaker-maria-gracia.jpg" alt="María Gracia Agurto - Golden Circle" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1 rounded-full bg-amber-500/30 text-amber-300 border border-amber-400/60 backdrop-blur-md shadow-md">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i> INVITADA ESPECIAL
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-amber-300 transition-colors drop-shadow-md">
+                MARÍA GRACIA AGURTO
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                CEO Golden Circle (Miami) • Inversionista Ángel
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-amber-300/90 pt-2 border-t border-white/20">
+                <span>+$7M Levantados • Fellow U.S. Dept State</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Nataly Napanga (Co-Directora / SPLENDIA / Perú) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border-2 border-purple-500/70 shadow-xl shadow-purple-500/20 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/35 hover:-translate-y-2"
+               data-category="leaders peru all"
+               onclick="openSpeakerSideDrawer('nataly-napanga')">
+            <img src="assets/speaker-nataly-napanga.jpg" alt="Nataly Napanga - Co-Directora del Evento" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-purple-500/30 text-purple-300 border border-purple-400/50 backdrop-blur-md shadow-md">
+                CO-DIRECTORA
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-purple-300 transition-colors drop-shadow-md">
+                NATALY NAPANGA
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Co-Directora del Evento • Fundadora Splendia • Psicóloga e Investigadora
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-purple-300/90 pt-2 border-t border-white/20">
+                <span>YLAI Fellow 2026 • Liderazgo</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          
+          <!-- 6. Natalia Bejar (Perú) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-emerald-500/50 shadow-lg shadow-emerald-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/30 hover:-translate-y-2"
+               data-category="peru all"
+               onclick="openSpeakerSideDrawer('natalia-bejar')">
+            <img src="assets/speaker-natalia-bejar.jpg" alt="Natalia Bejar - Preservando" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-emerald-300 transition-colors drop-shadow-md">
+                NATALIA BEJAR
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Especialista en M&A • Cofundadora Preservando
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-emerald-300/90 pt-2 border-t border-white/20">
+                <span>Panel 2 • Impacto & Resiliencia</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Gabriela Gaitán (Perú) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-pink-500/50 shadow-lg shadow-pink-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-pink-500/30 hover:-translate-y-2"
+               data-category="peru all"
+               onclick="openSpeakerSideDrawer('gabriela-gaitan')">
+            <img src="assets/speaker-gabriela-gaitan.jpg" alt="Gabriela Gaitán - Parlare" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-rose-300 transition-colors drop-shadow-md">
+                GABRIELA GAITÁN
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Directora General Parlare
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-rose-300/90 pt-2 border-t border-white/20">
+                <span>Panel 4 • Empleabilidad & Talento</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Elizabeth Javier (Perú / TITI Brand) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-emerald-500/50 shadow-lg shadow-emerald-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/30 hover:-translate-y-2"
+               data-category="peru all"
+               onclick="openSpeakerSideDrawer('elizabeth-javier')">
+            <img src="assets/speaker-elizabeth-javier.jpg" alt="Elizabeth Javier - TITI Brand" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇪</span> Perú
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-emerald-300 transition-colors drop-shadow-md">
+                ELIZABETH JAVIER TOLENTINO
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                CEO y cofundadora de Titi • Alumni YLAI 2026 • Gestión social y sostenibilidad
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-emerald-300/90 pt-2 border-t border-white/20">
+                <span>Panel 2 • Impacto & Resiliencia</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Alfonso Rangel (Panamá) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-emerald-500/50 shadow-lg shadow-emerald-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/30 hover:-translate-y-2 bg-slate-900"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('alfonso-rangel')">
+            <img src="assets/speaker-alfonso-rangel.png" alt="Alfonso Rangel - Incubadora 21" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇦</span> Panamá
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-emerald-300 transition-colors drop-shadow-md">
+                ALFONSO RANGEL
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Conferencista de Impacto & Fundador AgTech
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-emerald-300/90 pt-2 border-t border-white/20">
+                <span>Sistemas Alimentarios • Etapa Semilla</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rosa Mabel Centurión (Paraguay) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-emerald-500/50 shadow-lg shadow-emerald-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/30 hover:-translate-y-2 bg-slate-900"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('rosa-centurion')">
+            <img src="assets/speaker-rosa-centurion.jpg" alt="Rosa Mabel Centurión - La Tienda de Rosita" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇵🇾</span> Paraguay
+              </span>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-emerald-300 transition-colors drop-shadow-md">
+                ROSA MABEL CENTURIÓN
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                RC Consulting Group • La Tienda de Rosita
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-emerald-300/90 pt-2 border-t border-white/20">
+                <span>Panel 2 • Impacto & Resiliencia</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Luis Avellán (Costa Rica) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-indigo-500/50 shadow-lg shadow-indigo-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/30 hover:-translate-y-2 bg-slate-900"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('luis-avelan')">
+            <img src="assets/speaker-luis-avellan.jpg" alt="Luis Carlos Avellán Troz - Farmacia Británica" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇨🇷</span> Costa Rica
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-indigo-300 transition-colors drop-shadow-md">
+                LUIS CARLOS AVELLÁN
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Farmacia Británica • Docente & Emprendedor
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-indigo-300/90 pt-2 border-t border-white/20">
+                <span>Temple Univ. • Caribe Emprende</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Jorge Escalante (El Salvador) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-cyan-500/50 shadow-lg shadow-cyan-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/30 hover:-translate-y-2"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('jorge-escalante')">
+            <img src="assets/speaker-jorge-escalante.jpg" alt="Jorge Escalante - Protolab Agency" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇸🇻</span> El Salvador
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-cyan-300 transition-colors drop-shadow-md">
+                JORGE ESCALANTE
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Director & Cofundador • Protolab
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-cyan-300/90 pt-2 border-t border-white/20">
+                <span>+$70k Meta Ads • NY, NJ & Phoenix</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. Roberto Romero (Venezuela / Multipro Web Studio) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-cyan-500/50 shadow-lg shadow-cyan-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/30 hover:-translate-y-2 bg-slate-900"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('roberto-romero')">
+            <img src="assets/speaker-roberto-romero.jpg" alt="Roberto Romero - Multipro Web Studio" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇻🇪</span> Venezuela
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-cyan-300 transition-colors drop-shadow-md">
+                ROBERTO ROMERO
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                CEO & Fundador • Multipro Web Studio (MWS)
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-cyan-300/90 pt-2 border-t border-white/20">
+                <span>Webflow Partner • SI, CRO & Automatización</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. José Mendoza (Bolivia) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-amber-500/50 shadow-lg shadow-amber-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/30 hover:-translate-y-2"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('jose-mendoza')">
+            <img src="assets/speaker-jose-mendoza.jpg" alt="José Mendoza - Trabajito" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇧🇴</span> Bolivia
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-amber-300 transition-colors drop-shadow-md">
+                JOSÉ MENDOZA
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                CTO & Co-founder • Trabajito
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-amber-300/90 pt-2 border-t border-white/20">
+                <span>+190k Usuarios • +350 Empresas</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13. Andrea Vivas (Venezuela) -->
+          <div class="speaker-card group relative h-[420px] sm:h-[450px] rounded-3xl overflow-hidden cursor-pointer border border-purple-500/50 shadow-lg shadow-purple-500/15 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/30 hover:-translate-y-2 bg-slate-900"
+               data-category="international all"
+               onclick="openSpeakerSideDrawer('andrea-vivas')">
+            <img src="assets/speaker-andrea-vivas.png" alt="Andrea Vivas - Bespoke Education" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/30 group-hover:from-black/90 transition-all"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/40 backdrop-blur-md font-mono">SPEAKER</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-md">
+                <span class="text-sm">🇻🇪</span> Venezuela
+              </span>
+            </div>
+
+            <!-- Bottom Info Overlay -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pt-24 z-10 text-left">
+              <h4 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none group-hover:text-purple-300 transition-colors drop-shadow-md">
+                ANDREA VIVAS
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5 drop-shadow line-clamp-1">
+                Fundadora & Directora General • Bespoke Education
+              </p>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono font-semibold text-purple-300/90 pt-2 border-t border-white/20">
+                <span>Academia 100% Remota • Venezuela</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    
+<!-- ==================== ROL DE LOS YLAI ALUMNI ==================== -->
+    <section class="py-20 border-y border-slate-800/80 bg-polyglot-navy relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Ecosistema Colaborativo
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            🌎 YLAI Community of Impact
+          </h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Los Alumni no participan únicamente como expositores. Desempeñan 5 roles dinámicos para transformar la experiencia de cada asistente:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 text-center hover:border-indigo-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="mic" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-white font-bold text-sm mb-1">Speakers</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Comparten conocimientos prácticos, marcos de trabajo y lecciones reales.
+            </p>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 text-center hover:border-purple-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="messages-square" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-white font-bold text-sm mb-1">Panelists</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Debaten en conversaciones sectoriales sobre retos y oportunidades en la región.
+            </p>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 text-center hover:border-cyan-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-white font-bold text-sm mb-1">Mentors</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Acompañan a los participantes seleccionados en el siguiente Bootcamp Lab.
+            </p>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 text-center hover:border-emerald-500/40 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-white font-bold text-sm mb-1">Facilitators</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Dinamizan las salas de networking entre jóvenes de distintos países.
+            </p>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl border border-slate-800 text-center hover:border-amber-500/40 transition-colors sm:col-span-2 lg:col-span-1">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-white font-bold text-sm mb-1">Connectors</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Abren puertas directas a oportunidades, recursos y contactos globales.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    </div>
+
+<div id="tab-networking" class="tab-pane hidden">
+<!-- ==================== GLOBAL NETWORKING EXPERIENCE ==================== -->
+    <section id="networking" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="glass-card rounded-3xl p-8 sm:p-12 border border-indigo-500/30 relative overflow-hidden shadow-2xl">
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-indigo-600/15 rounded-full blur-3xl"></div>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
+                <i data-lucide="globe-2" class="w-3.5 h-3.5"></i> Conexión Transfronteriza
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Espacios de Networking Internacional
+              </h2>
+              <p class="text-slate-300 text-base leading-relaxed">
+                El Forum está concebido para que <strong>cada asistente participe de forma protagónica</strong>. En las sesiones de Global Networking, abriremos salas virtuales donde podrás interactuar directamente con líderes y pares de toda la región.
+              </p>
+
+              <!-- Las 4 Preguntas Dinámicas -->
+              <div class="space-y-3 pt-2">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-indigo-300">
+                  La Dinámica de Conexión Inmediata:
+                </h4>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="text-indigo-400 font-bold text-xs block mb-1">1. ¿QUIÉN SOY?</span>
+                    <p class="text-xs text-slate-300">Tu nombre, ciudad/país y qué te mueve a liderar.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="text-purple-400 font-bold text-xs block mb-1">2. ¿QUÉ HAGO?</span>
+                    <p class="text-xs text-slate-300">Tu proyecto, emprendimiento o área de especialización.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="text-cyan-400 font-bold text-xs block mb-1">3. ¿QUÉ ESTOY BUSCANDO?</span>
+                    <p class="text-xs text-slate-300">Un mentor, un socio, un empleo remoto o clientes.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="text-emerald-400 font-bold text-xs block mb-1">4. ¿QUÉ PUEDO APORTAR?</span>
+                    <p class="text-xs text-slate-300">Habilidades técnicas, idiomas, feedback o alianzas.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Countries Pill Selector -->
+              <div class="pt-4">
+                <span class="text-xs text-slate-400 block mb-2 font-medium">Países con presencia activa confirmada:</span>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700">
+                    <span>🇵🇪</span> Perú
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700">
+                    <span>🇵🇦</span> Panamá
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700">
+                    <span>🇨🇷</span> Costa Rica
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700">
+                    <span>🇧🇴</span> Bolivia
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700">
+                    <span>🇻🇪</span> Venezuela
+                  </span>
+                  <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 text-white font-medium text-xs flex items-center gap-1.5 border border-slate-700">
+                    <span>🇸🇻/🇲🇽</span> El Salvador & México
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Interactive Networking Simulation Box -->
+            <div class="lg:col-span-5">
+              <div class="bg-polyglot-deep p-6 rounded-2xl border border-indigo-500/20 shadow-xl">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800 text-xs">
+                  <span class="text-white font-bold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Simulador de Sala de Networking
+                  </span>
+                  <span class="text-indigo-400 font-mono">Breakout #03</span>
+                </div>
+
+                <div class="space-y-3 py-4">
+                  <!-- Mock participant 1 -->
+                  <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs">
+                    <div class="flex items-center justify-between text-slate-300 font-semibold mb-1">
+                      <span class="flex items-center gap-1.5 text-white">
+                        <span>🇵🇪</span> Diego M. (Lima, Perú)
+                      </span>
+                      <span class="text-[10px] text-indigo-400 font-mono">Buscando: Cofundador Tech</span>
+                    </div>
+                    <p class="text-slate-400 text-[11px]">
+                      “Diseñador UX/UI con 4 años de experiencia en EdTech. Busco un desarrollador full-stack para postular a fondos de innovación.”
+                    </p>
+                  </div>
+
+                  <!-- Mock participant 2 -->
+                  <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs">
+                    <div class="flex items-center justify-between text-slate-300 font-semibold mb-1">
+                      <span class="flex items-center gap-1.5 text-white">
+                        <span>🇨🇷</span> Sofía V. (San José, Costa Rica)
+                      </span>
+                      <span class="text-[10px] text-emerald-400 font-mono">Aportando: Exp. en Transformación Digital & Datos</span>
+                    </div>
+                    <p class="text-slate-400 text-[11px]">
+                      “Científica de datos junior. Puedo aportar análisis de datos, automatizaciones y optimización digital de procesos.”
+                    </p>
+                  </div>
+
+                  <!-- Mock participant 3 -->
+                  <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs">
+                    <div class="flex items-center justify-between text-slate-300 font-semibold mb-1">
+                      <span class="flex items-center gap-1.5 text-white">
+                        <span>🇵🇦</span> Carlos R. (Ciudad de Panamá)
+                      </span>
+                      <span class="text-[10px] text-amber-400 font-mono">Buscando: Expansión en Perú</span>
+                    </div>
+                    <p class="text-slate-400 text-[11px]">
+                      “Tengo una startup de logística B2B y quiero conectar con distribuidores y aliados comerciales en Lima.”
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 text-center">
+                  <span class="text-xs text-indigo-300 font-medium">
+                    ⚡ ¿Listo para preparar tu pitch de 60 segundos?
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    </div>
+
+<div id="tab-bootcamp" class="tab-pane hidden">
+<!-- ==================== CIERRE → BOOTCAMP LAB ==================== -->
+    <section id="bootcamp" class="py-24 relative overflow-hidden bg-[#060a1d]" style="background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.4), transparent), radial-gradient(circle at 100% 50%, rgba(99, 102, 241, 0.15), transparent), linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;">
+      <!-- Glow ambient -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[25rem] bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
         <div class="text-center max-w-4xl mx-auto mb-16 relative z-10">
           <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-4 shadow-lg">
             <img src="assets/logo-polyglot.png" class="h-5 object-contain" alt="Polyglot Map">
@@ -3477,7 +2438,7 @@
             30 NOV – 10 DIC · 4:00–5:00 P.M. (HORA PERÚ)
           </div>
           <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
-            Revisa las fechas aquí 👇 • 8 Master Classes exclusivas 100% virtuales y clausura presencial en UTEC.
+            Revisa las fechas aquí 👇 • Conoce las 8 Master Classes, ponentes internacionales y la clausura presencial en UTEC.
           </p>
         </div>
 
@@ -3529,7 +2490,7 @@
 
             <div>
               <!-- Bootcamp Lab Photo (Clickable) -->
-              <div onclick="openBootcampModal(0)" class="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden mb-6 border-2 border-amber-500/50 shadow-xl shadow-amber-500/20 group cursor-pointer transition-all hover:border-amber-400">
+              <button type="button" onclick="openBootcampModal(0)" class="w-full text-left block relative h-48 sm:h-56 rounded-2xl overflow-hidden mb-6 border-2 border-amber-500/50 shadow-xl shadow-amber-500/20 group cursor-pointer transition-all hover:border-amber-400">
                 <img src="assets/bootcamp-lab.jpg" alt="Bootcamp Lab - Innovación y Trabajo en Equipo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
                 <div class="absolute inset-0 bg-blue-600/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
@@ -3545,7 +2506,7 @@
                     FASE 2
                   </span>
                 </div>
-              </div>
+              </button>
 
               <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-6">
                 <i data-lucide="flame" class="w-6 h-6"></i>
@@ -3560,13 +2521,12 @@
                 <i data-lucide="users" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
                 <span><strong>Dirigido a:</strong> Estudiantes, Líderes Emprendedores, Profesionales &amp; Agentes de Cambio.</span>
               </div>
-              
-              
-              <button type="button" onclick="openBootcampModal(0)" class="w-full mb-5 py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-amber-500/20 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 group cursor-pointer border border-amber-300/60">
+              <button type="button" onclick="openBootcampModal(0)" class="w-full mb-5 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-amber-500/20 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 group cursor-pointer border border-amber-300/60">
                 <i data-lucide="sparkles" class="w-4 h-4 text-slate-950"></i>
                 <span>Ver los 8 Ponentes y Master Classes</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
               </button>
+              
               <ul class="space-y-3.5 text-xs sm:text-sm text-slate-300">
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
@@ -3586,7 +2546,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                  <span><strong>Clausura presencial:</strong> La clausura será presencial (lugar por definir).</span>
+                  <span><strong>Clausura presencial UTEC:</strong> Sábado 19 de diciembre · 8:00 a. m. en el Aula Magna de la Universidad de Ingeniería y Tecnología (UTEC). Mini canastas navideñas para las primeras 20 personas que lleguen temprano.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <i data-lucide="award" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
@@ -3646,7 +2606,7 @@
 
                 <div class="space-y-3.5">
                   <!-- Ponente 1: Karla Calderón -->
-                  <div onclick="openBootcampModal(0)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(0)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
                         <img src="assets/speaker-karla-calderon.jpg" alt="Karla Calderón" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3661,10 +2621,10 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </div>
+                  </button>
 
                   <!-- Ponente 2: Cristian Gutiérrez -->
-                  <div onclick="openBootcampModal(1)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(1)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
                         <img src="assets/speaker-cristian-gutierrez.jpg" alt="Cristian Gutiérrez" class="w-full h-full object-cover object-[53%_20%] group-hover:scale-105 transition-transform" />
@@ -3679,10 +2639,10 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </div>
+                  </button>
 
                   <!-- Ponente 3: Pedro Crisóstomo -->
-                  <div onclick="openBootcampModal(2)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(2)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
                         <img src="assets/speaker-pedro-crisostomo.jpg" alt="Pedro Crisóstomo" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3697,10 +2657,10 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </div>
+                  </button>
 
                   <!-- Ponente 4: Nataly Napanga -->
-                  <div onclick="openBootcampModal(3)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(3)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
                         <img src="assets/speaker-nataly-napanga.jpg" alt="Nataly Napanga" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3733,7 +2693,7 @@
 
                 <div class="space-y-3.5">
                   <!-- Ponente 5: Melanie Almeyda -->
-                  <div onclick="openBootcampModal(4)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(4)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
                         <img src="assets/speaker-melanie-almeyda.jpg" alt="Melanie Almeyda" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3748,10 +2708,10 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </div>
+                  </button>
 
                   <!-- Ponente 6: Jorge Escalante -->
-                  <div onclick="openBootcampModal(5)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(5)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
                         <img src="assets/speaker-jorge-escalante.jpg" alt="Jorge Escalante" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3767,10 +2727,10 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </div>
+                  </button>
 
                   <!-- Ponente 7: Andrea Vivas -->
-                  <div onclick="openBootcampModal(6)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(6)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
                         <img src="assets/speaker-andrea-vivas.png" alt="Andrea Vivas" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3786,10 +2746,10 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </div>
+                  </button>
 
                   <!-- Ponente 8: Jefferson Avilez -->
-                  <div onclick="openBootcampModal(7)" class="p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
+                  <button type="button" onclick="openBootcampModal(7)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
                         <img src="assets/speaker-jefferson-avilez.jpg" alt="Jefferson Avilez" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -3805,8 +2765,9 @@
                       </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
+                  </button>
+
                   </div>
-                </div>
               </div>
             </div>
 
@@ -6374,7 +5335,15 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
 
       renderBootcampModalContent();
 
-      // Show modal
+      // Show modal explicitly
+      backdrop.style.display = 'block';
+      backdrop.style.pointerEvents = 'auto';
+      modal.style.display = 'flex';
+      modal.style.pointerEvents = 'auto';
+
+      // Force reflow for smooth transition
+      void modal.offsetWidth;
+
       backdrop.classList.remove('opacity-0', 'pointer-events-none');
       backdrop.classList.add('opacity-100');
       modal.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
@@ -6395,6 +5364,15 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
       modal.classList.remove('opacity-100', 'scale-100');
 
       document.body.style.overflow = '';
+
+      setTimeout(function() {
+        if (modal.classList.contains('pointer-events-none')) {
+          backdrop.style.display = 'none';
+          backdrop.style.pointerEvents = 'none';
+          modal.style.display = 'none';
+          modal.style.pointerEvents = 'none';
+        }
+      }, 300);
     }
 
     function switchBootcampSlideMode(mode) {
@@ -6413,6 +5391,24 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
       currentBootcampSlideMode = 'class';
       renderBootcampModalContent();
     }
+
+    // Attach explicitly to window for global access
+    window.openBootcampModal = openBootcampModal;
+    window.closeBootcampModal = closeBootcampModal;
+    window.switchBootcampSlideMode = switchBootcampSlideMode;
+    window.prevBootcampSpeaker = prevBootcampSpeaker;
+    window.nextBootcampSpeaker = nextBootcampSpeaker;
+
+    // Ensure all internal anchor links to tabs (like #bootcamp, #agenda) switch tabs smoothly
+    document.addEventListener('click', function(e) {
+      var anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      var targetHash = anchor.getAttribute('href').replace('#', '');
+      if (typeof TAB_SECTIONS !== 'undefined' && TAB_SECTIONS.indexOf(targetHash) !== -1) {
+        e.preventDefault();
+        showTab(targetHash, true);
+      }
+    });
 
     // Global keyboard listener for modal
     document.addEventListener('keydown', function(e) {
@@ -6433,9 +5429,9 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
 
 
 <!-- ==================== OPPORTUNEUR BOOTCAMP LAB — PONENTES & MASTER CLASSES MODAL ==================== -->
-<div id="bootcampModalBackdrop" onclick="closeBootcampModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[110] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<div id="bootcampModalBackdrop" onclick="closeBootcampModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[110] opacity-0 pointer-events-none transition-opacity duration-300" style="display: none;"></div>
 
-<div id="bootcampModal" class="fixed inset-0 z-[115] flex items-center justify-center p-2 sm:p-4 md:p-6 opacity-0 pointer-events-none transition-all duration-300 transform scale-95">
+<div id="bootcampModal" class="fixed inset-0 z-[115] flex items-center justify-center p-2 sm:p-4 md:p-6 opacity-0 pointer-events-none transition-all duration-300 transform scale-95" style="display: none;">
   <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border-2 border-blue-500/50 bg-[#070c1e] text-white shadow-2xl shadow-blue-500/30 overflow-hidden" onclick="event.stopPropagation()">
     <!-- Ambient Blue Glow -->
     <div class="absolute -top-32 -left-32 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
