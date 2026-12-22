@@ -175,6 +175,73 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #3730a3;
     }
+  
+    /* ===== UI/UX refresh: azul + índigo ===== */
+    html { scroll-behavior: smooth; }
+    body {
+      background-image:
+        radial-gradient(1100px 560px at 8% -8%, rgba(37, 99, 235, 0.20), transparent 60%),
+        radial-gradient(900px 520px at 100% 0%, rgba(79, 70, 229, 0.20), transparent 55%),
+        radial-gradient(800px 500px at 50% 110%, rgba(30, 64, 175, 0.18), transparent 60%);
+      background-attachment: fixed;
+    }
+    .glass-nav { background: rgba(6, 10, 32, 0.78); border-bottom-color: rgba(129, 140, 248, 0.18); }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(30, 41, 99, 0.50), rgba(13, 19, 50, 0.72));
+      border-color: rgba(129, 140, 248, 0.18);
+    }
+    .gradient-polyglot-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #818cf8 55%, #c7d2fe 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .gradient-hero-badge {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.22) 0%, rgba(79, 70, 229, 0.22) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+    }
+    .btn-gradient-polyglot {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #6366f1 100%);
+      box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.55);
+    }
+    .btn-gradient-polyglot:hover { box-shadow: 0 10px 28px rgba(79, 70, 229, 0.65); }
+    :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; border-radius: 8px; }
+    ::selection { background: #4f46e5; color: #fff; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #070b24; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#2563eb, #4f46e5); border-radius: 10px; }
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 300;
+      background: linear-gradient(90deg, #38bdf8, #2563eb, #6366f1, #a5b4fc);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.8); transition: width 0.1s linear;
+    }
+    .tab-pane:not(.hidden) { animation: paneIn 0.25s ease-out; }
+    @keyframes paneIn { from { opacity: 0.92; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .tab-pane:not(.hidden) { animation: none; }
+      .bc-track { animation: none !important; }
+    }
+    /* Bootcamp dinámico */
+    #tab-bootcamp button[onclick^="openBootcampModal"] { transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease; }
+    #tab-bootcamp button[onclick^="openBootcampModal"]:hover { transform: translateY(-2px) translateX(3px); }
+    @keyframes bcMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .bc-track { display: flex; width: max-content; gap: 0.75rem; animation: bcMarquee 38s linear infinite; }
+    .bc-marquee:hover .bc-track { animation-play-state: paused; }
+    .bc-marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    @keyframes bcGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(251,191,36,0.0); } 50% { box-shadow: 0 0 22px 2px rgba(251,191,36,0.35); } }
+    .bc-live { animation: bcGlow 2s ease-in-out infinite; }
+    /* Insights */
+    .snap-row { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.75rem; scrollbar-width: thin; }
+    .snap-row > * { scroll-snap-align: center; flex-shrink: 0; }
+    .gal-item { position: relative; overflow: hidden; border-radius: 1rem; border: 1px solid rgba(129,140,248,.25); background: #0a1030; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+    .gal-item:hover { transform: translateY(-4px) scale(1.015); border-color: rgba(129,140,248,.7); box-shadow: 0 18px 40px -14px rgba(79,70,229,.6); }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .gal-item:hover img { transform: scale(1.06); }
+    .gal-chip { transition: all .25s ease; }
+    .gal-chip.active { background: linear-gradient(135deg,#2563eb,#4f46e5); color: #fff; border-color: transparent; box-shadow: 0 6px 18px -4px rgba(79,70,229,.6); }
+    #galLightbox { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; background: rgba(3,6,20,.92); backdrop-filter: blur(10px); padding: 1rem; }
+    #galLightbox.open { display: flex; }
   </style>
 </head>
 <body class="selection:bg-indigo-500 selection:text-white">
@@ -182,13 +249,13 @@
   <!-- Ambient Glowing Background Spheres -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
     <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-glow"></div>
-    <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-purple-600/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-blue-600/20 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
     <div class="absolute -bottom-40 left-1/3 w-[28rem] h-[28rem] bg-cyan-600/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 4s;"></div>
     <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
   </div>
 
   <!-- Top Announcement Bar -->
-  <div class="relative z-50 bg-gradient-to-r from-indigo-900/90 via-purple-900/90 to-blue-900/90 text-xs py-2 px-4 text-center border-b border-indigo-500/20 text-indigo-200 flex items-center justify-center gap-2 flex-wrap">
+  <div class="relative z-50 bg-gradient-to-r from-blue-950/95 via-indigo-900/95 to-blue-900/95 text-xs py-2 px-4 text-center border-b border-indigo-500/20 text-indigo-200 flex items-center justify-center gap-2 flex-wrap">
     <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-[11px] border border-emerald-500/30">
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
       INSCRIPCIONES ABIERTAS
@@ -199,11 +266,11 @@
 
   <!-- Navigation Bar -->
   <header class="sticky top-0 z-40 glass-nav transition-all duration-300" id="mainHeader">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-20 flex items-center justify-between gap-2">
       
       <!-- Logo Branding -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 p-2 group-hover:border-indigo-400 transition-colors">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/25 border border-indigo-500/30 p-2 group-hover:border-indigo-400 transition-colors">
           <img src="assets/logo-polyglot.png" alt="Polyglot Map" class="w-full h-full object-contain" />
         </div>
         <div class="flex flex-col">
@@ -219,50 +286,54 @@
 
       <!-- Desktop Interactive Tab Capsule (Delicate, Elegant, No Clutter) -->
       <nav class="hidden xl:flex items-center p-1 rounded-full bg-slate-900/80 border border-white/10 backdrop-blur-xl shadow-inner shadow-black/40" id="topNavTabs">
-        <button type="button" onclick="showTab('concepto', true)" class="top-nav-tab-btn active px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-300 bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-400/40" data-tab="concepto">
+        <button type="button" onclick="showTab('concepto', true)" class="top-nav-tab-btn active px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-bold transition-all duration-300 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-400/40" data-tab="concepto">
           Concepto
         </button>
-        <button type="button" onclick="showTab('sponsors', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="sponsors">
+        <button type="button" onclick="showTab('sponsors', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="sponsors">
           Sponsors
         </button>
-        <button type="button" onclick="showTab('areas', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="areas">
+        <button type="button" onclick="showTab('areas', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="areas">
           5 Áreas
         </button>
-        <button type="button" onclick="showTab('agenda', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="agenda">
+        <button type="button" onclick="showTab('agenda', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="agenda">
           Agenda
         </button>
-        <button type="button" onclick="showTab('speakers', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="speakers">
+        <button type="button" onclick="showTab('speakers', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="speakers">
           Speakers
         </button>
-        <button type="button" onclick="showTab('networking', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="networking">
+        <button type="button" onclick="showTab('networking', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="networking">
           Networking
         </button>
-        <button type="button" onclick="showTab('bootcamp', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-amber-300 hover:text-amber-200 hover:bg-white/[0.06] flex items-center gap-1.5" data-tab="bootcamp">
+        <button type="button" onclick="showTab('bootcamp', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-amber-300 hover:text-amber-200 hover:bg-white/[0.06] flex items-center gap-1.5" data-tab="bootcamp">
           <span>Bootcamp</span>
           <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
         </button>
-        <button type="button" onclick="showTab('registro', true)" class="top-nav-tab-btn px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-pink-300 hover:text-pink-200 hover:bg-white/[0.06]" data-tab="registro">
+        <button type="button" onclick="showTab('insights', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-sky-300 hover:text-sky-200 hover:bg-white/[0.06] flex items-center gap-1.5" data-tab="insights">
+          <span>Insights</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+        </button>
+        <button type="button" onclick="showTab('registro', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-pink-300 hover:text-pink-200 hover:bg-white/[0.06]" data-tab="registro">
           Credencial
         </button>
       </nav>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 shrink-0">
         <!-- Language Switcher -->
-        <a href="en.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition-all group" title="Switch to English version">
+        <a href="en.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold whitespace-nowrap text-slate-300 hover:text-white transition-all group" title="Switch to English version">
           <span class="text-sm">🇺🇸</span>
           <span class="font-mono">EN</span>
           <i data-lucide="globe" class="w-3.5 h-3.5 text-indigo-400 group-hover:rotate-45 transition-transform"></i>
         </a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvDom9W56cllOLbq45XVCq3JE-0YWiWfvHHBDkBKx-U4QhRQ/viewform?usp=preview" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 border border-emerald-400/40 text-emerald-300 hover:text-white text-xs font-bold transition-all shadow-sm group" title="Encuesta de Satisfacción • ¡Tu opinión importa!">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvDom9W56cllOLbq45XVCq3JE-0YWiWfvHHBDkBKx-U4QhRQ/viewform?usp=preview" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 whitespace-nowrap hover:from-emerald-500/30 hover:to-teal-500/30 border border-emerald-400/40 text-emerald-300 hover:text-white text-xs font-bold transition-all shadow-sm group" title="Encuesta de Satisfacción • ¡Tu opinión importa!">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
           <i data-lucide="message-square-heart" class="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform"></i>
-          <span>Tu opinión importa</span>
+          <span class="hidden 2xl:inline">Tu opinión importa</span>
         </a>
-        <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-gradient-polyglot text-white font-semibold text-sm shadow-md">
+        <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-gradient-polyglot text-white font-semibold text-xs shadow-md whitespace-nowrap">
           <i data-lucide="ticket" class="w-4 h-4"></i>
           <span>Registrarme Gratis</span>
         </a>        <!-- Mobile/iPad Dropdown Menu Toggle Button (Visible up to 1280px) -->
@@ -350,6 +421,11 @@
             </div>
           </button>
 
+          <button type="button" onclick="showTab('insights', true); closeMobileMenu();" class="mobile-nav-btn text-left p-2.5 sm:p-3 rounded-2xl glass-card border border-sky-500/30 hover:border-sky-400 hover:bg-sky-500/10 flex items-center gap-2.5 transition-all group cursor-pointer" data-tab="insights">
+            <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i data-lucide="images" class="w-4 h-4"></i></div>
+            <div class="min-w-0"><span class="text-xs font-bold text-sky-200 block truncate">Insights</span><span class="text-[10px] text-sky-300/70 block truncate">Galería • Recaps</span></div>
+          </button>
+
           <button type="button" onclick="showTab('registro', true); closeMobileMenu();" class="mobile-nav-btn text-left p-2.5 sm:p-3 rounded-2xl glass-card border border-pink-500/30 bg-pink-500/5 hover:border-pink-400 hover:bg-pink-500/15 flex items-center gap-2.5 transition-all group cursor-pointer" data-tab="registro">
             <div class="w-8 h-8 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
               <i data-lucide="ticket" class="w-4 h-4"></i>
@@ -369,7 +445,7 @@
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <i data-lucide="message-square-heart" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>Tu opinión importa</span>
+            <span class="hidden 2xl:inline">Tu opinión importa</span>
           </a>
           <a href="en.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition-colors">
             <span class="text-sm">🇺🇸</span>
@@ -2442,7 +2518,137 @@
           </p>
         </div>
 
-                <!-- Phase 1 Impact Forum Foundation Strip -->
+                <!-- ==================== BOOTCAMP PULSE (dinámico) ==================== -->
+        <div id="bootcampPulse" class="max-w-5xl mx-auto mb-14 reveal">
+          <div class="rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-blue-950/90 via-indigo-950/80 to-slate-950/90 p-5 sm:p-8 relative overflow-hidden shadow-2xl shadow-indigo-900/30">
+            <div class="absolute -top-24 -right-20 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-20 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+              <div class="md:col-span-3">
+                <span id="bcStatusPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"></span>
+                <h3 id="bcStatusTitle" class="mt-3 text-2xl sm:text-3xl font-black text-white leading-tight"></h3>
+                <p id="bcStatusDesc" class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                <div id="bcCountdown" class="hidden mt-4 grid grid-cols-4 gap-2 max-w-sm">
+                  <div class="rounded-xl bg-white/5 border border-white/10 py-2 text-center"><div id="bcD" class="text-xl font-black font-mono text-white">00</div><div class="text-[10px] uppercase text-blue-300">Días</div></div>
+                  <div class="rounded-xl bg-white/5 border border-white/10 py-2 text-center"><div id="bcH" class="text-xl font-black font-mono text-white">00</div><div class="text-[10px] uppercase text-blue-300">Horas</div></div>
+                  <div class="rounded-xl bg-white/5 border border-white/10 py-2 text-center"><div id="bcM" class="text-xl font-black font-mono text-white">00</div><div class="text-[10px] uppercase text-blue-300">Min</div></div>
+                  <div class="rounded-xl bg-white/5 border border-white/10 py-2 text-center"><div id="bcS" class="text-xl font-black font-mono text-amber-300">00</div><div class="text-[10px] uppercase text-blue-300">Seg</div></div>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <button type="button" id="bcCtaMain" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 via-indigo-500 to-indigo-600 text-white font-black text-xs sm:text-sm shadow-lg shadow-indigo-500/30 hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2"></button>
+                  <button type="button" onclick="openBootcampModal(0)" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">Ver ponentes</button>
+                </div>
+              </div>
+              <div class="md:col-span-2 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="8">0</div><div class="text-[11px] text-blue-300 font-semibold">Master Classes</div></div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="4">0</div><div class="text-[11px] text-blue-300 font-semibold">Países</div></div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="11">0</div><div class="text-[11px] text-blue-300 font-semibold">Días de aprendizaje</div></div>
+                <div class="rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-500/10 border border-amber-400/30 p-4 text-center"><div class="text-3xl font-black text-amber-300 font-mono" data-count="1">0</div><div class="text-[11px] text-amber-200 font-semibold">Clausura UTEC</div></div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-6">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mb-1.5"><span id="bcProgLabel"></span><span id="bcProgPct" class="text-amber-300 font-bold"></span></div>
+              <div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div id="bcProgBar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-amber-300 transition-all duration-1000"></div></div>
+            </div>
+
+            <div class="relative z-10 mt-6">
+              <p class="text-[11px] text-slate-400 mb-2 text-center">Toca un ponente para ver su Master Class</p>
+              <div class="bc-marquee overflow-hidden"><div id="bcTrack" class="bc-track"></div></div>
+            </div>
+          </div>
+        </div>
+
+                <!-- ==================== WRAP FINAL DEL EVENTO (ASÍ CERRAMOS · CLAUSURA UTEC) ==================== -->
+        <div id="eventWrap" class="max-w-5xl mx-auto mb-14 reveal">
+          <div class="rounded-3xl border-2 border-blue-400/40 bg-gradient-to-br from-[#07154a] via-[#0c1d63] to-[#060d2e] p-6 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl shadow-blue-900/40">
+            <div class="absolute -top-24 -left-24 w-80 h-80 bg-blue-500/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Header -->
+            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-md">
+                    🎓 ASÍ CERRAMOS · THAT'S A WRAP
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/25 border border-blue-300/35 text-blue-200 font-bold text-[11px]">
+                    📍 Auditorio UTEC · Sáb 19 dic
+                  </span>
+                </div>
+                <h3 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                  Clausura <span class="text-amber-400">Opportuneur Bootcamp Lab</span>
+                </h3>
+                <p class="mt-2 text-xs sm:text-sm text-blue-100/90 max-w-2xl leading-relaxed">
+                  <strong>8 speakers, 2 semanas</strong> de aprendizaje en vivo y 100% virtual, culminando con nuestra clausura presencial en el Auditorio de la UTEC y regalos navideños para cada participante. <strong>¡Gracias por ser parte! 💛</strong>
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="galOpenWrap(0)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  <span>Ver Wrap Completo (6)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5 Learning Pillars -->
+            <div class="relative z-10 flex flex-wrap items-center gap-2 mb-6">
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.06] border border-amber-400/40 text-xs font-bold text-white">💡 Innovación digital</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.06] border border-amber-400/40 text-xs font-bold text-white">🚀 Emprendimiento</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.06] border border-amber-400/40 text-xs font-bold text-white">💼 Empleabilidad</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.06] border border-amber-400/40 text-xs font-bold text-white">🌎 Networking internacional</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.06] border border-amber-400/40 text-xs font-bold text-white">🗣️ Talleres de idiomas</span>
+              <span class="ml-auto hidden lg:inline-flex items-center gap-1.5 text-xs font-black text-amber-300 tracking-wide">Aprende · Conecta · Emprende</span>
+            </div>
+
+            <!-- 6 Official Wrap Slides Grid -->
+            <div class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <button type="button" onclick="galOpenWrap(0)" class="gal-item aspect-[4/5] cursor-pointer text-left group">
+                <img src="assets/wrap/01-clausura-portada.jpg" alt="Clausura Opportuneur Bootcamp Lab · UTEC" loading="lazy" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black text-[9px] uppercase">1/6</span>
+                <span class="absolute inset-x-0 bottom-0 p-2.5 pt-8 bg-gradient-to-t from-slate-950/95 to-transparent text-[10px] font-bold text-white leading-tight">Clausura UTEC · Portada</span>
+              </button>
+              <button type="button" onclick="galOpenWrap(1)" class="gal-item aspect-[4/5] cursor-pointer text-left group">
+                <img src="assets/wrap/02-dos-semanas-aprendizaje.jpg" alt="2 semanas de aprendizaje" loading="lazy" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-blue-500/90 text-white font-black text-[9px] uppercase">2/6</span>
+                <span class="absolute inset-x-0 bottom-0 p-2.5 pt-8 bg-gradient-to-t from-slate-950/95 to-transparent text-[10px] font-bold text-white leading-tight">2 semanas de aprendizaje</span>
+              </button>
+              <button type="button" onclick="galOpenWrap(2)" class="gal-item aspect-[4/5] cursor-pointer text-left group">
+                <img src="assets/wrap/03-equipo-gracias.jpg" alt="Equipo · Gracias por acompañarnos" loading="lazy" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-blue-500/90 text-white font-black text-[9px] uppercase">3/6</span>
+                <span class="absolute inset-x-0 bottom-0 p-2.5 pt-8 bg-gradient-to-t from-slate-950/95 to-transparent text-[10px] font-bold text-white leading-tight">Equipo · Gracias</span>
+              </button>
+              <button type="button" onclick="galOpenWrap(3)" class="gal-item aspect-[4/5] cursor-pointer text-left group">
+                <img src="assets/wrap/04-auditorio-utec.jpg" alt="Nos reunimos en la UTEC" loading="lazy" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-blue-500/90 text-white font-black text-[9px] uppercase">4/6</span>
+                <span class="absolute inset-x-0 bottom-0 p-2.5 pt-8 bg-gradient-to-t from-slate-950/95 to-transparent text-[10px] font-bold text-white leading-tight">Auditorio UTEC</span>
+              </button>
+              <button type="button" onclick="galOpenWrap(4)" class="gal-item aspect-[4/5] cursor-pointer text-left group">
+                <img src="assets/wrap/05-ocho-speakers-dos-semanas.jpg" alt="8 speakers, 2 semanas" loading="lazy" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-blue-500/90 text-white font-black text-[9px] uppercase">5/6</span>
+                <span class="absolute inset-x-0 bottom-0 p-2.5 pt-8 bg-gradient-to-t from-slate-950/95 to-transparent text-[10px] font-bold text-white leading-tight">8 speakers, 2 semanas</span>
+              </button>
+              <button type="button" onclick="galOpenWrap(5)" class="gal-item aspect-[4/5] cursor-pointer text-left group">
+                <img src="assets/wrap/06-regalos-navidenos-ylai.jpg" alt="Cerramos con regalos navideños · ¡Gracias, YLAI!" loading="lazy" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black text-[9px] uppercase">6/6</span>
+                <span class="absolute inset-x-0 bottom-0 p-2.5 pt-8 bg-gradient-to-t from-slate-950/95 to-transparent text-[10px] font-bold text-white leading-tight">🎁 Regalos · ¡Gracias, YLAI!</span>
+              </button>
+            </div>
+
+            <!-- Footer Strip -->
+            <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span class="text-amber-200 font-semibold flex items-center gap-1.5">
+                🎁 <strong>¡Gracias, YLAI!</strong> Cerramos con regalos navideños para cada participante en UTEC.
+              </span>
+              <button type="button" onclick="showTab('insights', true)" class="text-sky-300 hover:text-white font-bold inline-flex items-center gap-1 cursor-pointer transition-colors">
+                Ver Reels &amp; Galería completa →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 1 Impact Forum Foundation Strip -->
         <div class="mb-8 p-4 sm:p-5 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-5xl mx-auto backdrop-blur-md shadow-lg shadow-indigo-950/30">
           <div class="flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-400 flex items-center justify-center shrink-0 shadow-inner">
@@ -2665,6 +2871,8 @@
 
         </div>
 
+                
+
         <!-- ==================== CRONOGRAMA & PONENTES INTERACTIVOS BOOTCAMP LAB ==================== -->
         <div class="mt-16 max-w-6xl mx-auto rounded-3xl border-2 border-blue-500/40 bg-[#070c1e] p-6 sm:p-10 shadow-2xl shadow-blue-500/20 relative overflow-hidden" style="background-image: radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.35), transparent 70%), linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px); background-size: 100% 100%, 36px 36px, 36px 36px;">
           <!-- Ambient Glows -->
@@ -2684,11 +2892,19 @@
             </p>
           </div>
 
+                    <!-- Filtro dinámico de semanas -->
+          <div id="bcWeekFilter" class="flex flex-wrap items-center justify-center gap-2 mb-8 relative z-10">
+            <button type="button" onclick="filterBootcampWeek('all', this)" class="gal-chip active px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Todas (8)</button>
+            <button type="button" onclick="filterBootcampWeek('w1', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Semana 1 · Nov 30 – Dic 4</button>
+            <button type="button" onclick="filterBootcampWeek('w2', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Semana 2 · Dic 7 – Dic 10</button>
+            <button type="button" onclick="filterBootcampWeek('utec', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Clausura UTEC</button>
+          </div>
+
           <!-- Grid: Semana 1 & Semana 2 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 relative z-10 mb-10 items-stretch">
             
             <!-- SEMANA 1 -->
-            <div class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
+            <div id="bcWeek1" class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
               <div>
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                   <div class="flex items-center gap-2">
@@ -2775,7 +2991,7 @@
             </div>
 
             <!-- SEMANA 2 -->
-            <div class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
+            <div id="bcWeek2" class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
               <div>
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                   <div class="flex items-center gap-2">
@@ -2868,7 +3084,7 @@
           </div>
 
           <!-- Featured: Clausura Presencial UTEC -->
-          <div class="p-6 sm:p-8 rounded-2xl border-2 border-amber-400/60 bg-gradient-to-r from-amber-500/15 via-blue-950/60 to-amber-500/15 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div id="bcClausuraCard" class="p-6 sm:p-8 rounded-2xl border-2 border-amber-400/60 bg-gradient-to-r from-amber-500/15 via-blue-950/60 to-amber-500/15 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
             <div class="flex items-center gap-4 min-w-0">
               <div class="w-14 h-14 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black shrink-0 shadow-lg">
                 <i data-lucide="award" class="w-8 h-8"></i>
@@ -3034,6 +3250,86 @@
     </section>
 
     </div>
+
+<div id="tab-insights" class="tab-pane hidden">
+<!-- ==================== INSIGHTS & GALERÍA ==================== -->
+    <section id="insights" class="py-24 relative overflow-hidden">
+      <div class="absolute top-10 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -right-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-200 text-xs font-bold tracking-wider uppercase mb-4">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Galería · Insights
+          </div>
+          <h2 class="text-4xl sm:text-6xl font-black tracking-tight text-white">Insights &amp; <span class="gradient-polyglot-text">Galería</span></h2>
+          <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">Revive lo mejor del Bootcamp Lab: reels con aprendizajes clave, frases que inspiran y las diapositivas oficiales de cada Master Class.</p>
+        </div>
+
+        <!-- Reels -->
+        <div class="mb-16">
+          <div class="flex items-end justify-between mb-6 gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2"><i data-lucide="clapperboard" class="w-5 h-5 text-sky-400"></i> Reels · Recap de Master Classes</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Aprendizajes en 80 segundos, directo de los ponentes.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            <figure class="reveal">
+              <div class="rounded-3xl overflow-hidden border-2 border-indigo-400/40 shadow-2xl shadow-indigo-900/40 bg-slate-950 mx-auto max-w-[340px]">
+                <video class="w-full aspect-[9/16] object-cover bg-slate-950" controls playsinline preload="none" poster="assets/insights/cristian-poster.jpg">
+                  <source src="assets/insights/cristian-insights.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption class="mt-3 text-center"><div class="text-sm font-black text-white">Cristian Gutiérrez · Recap Insights</div><div class="text-xs text-blue-300">Clave 3 · Empieza pequeño</div></figcaption>
+            </figure>
+            <figure class="reveal">
+              <div class="rounded-3xl overflow-hidden border-2 border-indigo-400/40 shadow-2xl shadow-indigo-900/40 bg-slate-950 mx-auto max-w-[340px]">
+                <video class="w-full aspect-[9/16] object-cover bg-slate-950" controls playsinline preload="none" poster="assets/insights/jefferson-poster.jpg">
+                  <source src="assets/insights/jefferson-insights.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption class="mt-3 text-center"><div class="text-sm font-black text-white">Jefferson Avilez · Recap Insights</div><div class="text-xs text-blue-300">Unlock your English: técnicas y estrategias</div></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Insights clave -->
+        <div class="mb-16">
+          <div class="flex items-end justify-between mb-5 gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2"><i data-lucide="lightbulb" class="w-5 h-5 text-amber-300"></i> Insights clave de los ponentes</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Desliza y descubre la idea fuerza de cada Master Class.</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" onclick="insScroll(-1)" aria-label="Anterior" class="w-10 h-10 rounded-full bg-white/5 hover:bg-indigo-500/30 border border-white/10 text-white flex items-center justify-center transition-all cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+              <button type="button" onclick="insScroll(1)" aria-label="Siguiente" class="w-10 h-10 rounded-full bg-white/5 hover:bg-indigo-500/30 border border-white/10 text-white flex items-center justify-center transition-all cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+          <div id="insQuotes" class="snap-row"></div>
+        </div>
+
+        <!-- Galería -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2"><i data-lucide="images" class="w-5 h-5 text-sky-400"></i> Galería de imágenes <span id="galCount" class="text-xs font-mono text-indigo-300 bg-indigo-500/15 border border-indigo-400/30 px-2 py-0.5 rounded-full"></span></h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Toca cualquier imagen para verla en grande. Usa ← → para navegar.</p>
+            </div>
+            <div id="galFilters" class="flex flex-wrap gap-2">
+              <button type="button" data-f="all" class="gal-chip active px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/10 cursor-pointer">Todo</button>
+              <button type="button" data-f="wrap" class="gal-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/10 cursor-pointer">Clausura · Wrap</button>
+              <button type="button" data-f="mc" class="gal-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/10 cursor-pointer">Master Classes</button>
+              <button type="button" data-f="bio" class="gal-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/10 cursor-pointer">Ponentes</button>
+              <button type="button" data-f="prog" class="gal-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/10 cursor-pointer">Programa</button>
+            </div>
+          </div>
+          <div id="galGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </div>
+
+      </div>
+    </section>
+</div>
 
 <div id="tab-registro" class="tab-pane hidden">
 <!-- ==================== FORMULARIO DE REGISTRO & PASE VIRTUAL ==================== -->
@@ -3760,7 +4056,7 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
     startCountdown();
 
     // ==================== MODULAR SECTION TABS EXPLORER (TOP NAVBAR CAPSULE) ====================
-    var TAB_SECTIONS = ['concepto', 'sponsors', 'areas', 'agenda', 'speakers', 'networking', 'bootcamp', 'registro'];
+    var TAB_SECTIONS = ['concepto', 'sponsors', 'areas', 'agenda', 'speakers', 'networking', 'bootcamp', 'insights', 'registro'];
 
     function showTab(tabId, shouldScroll) {
       if (!tabId || TAB_SECTIONS.indexOf(tabId) === -1) {
@@ -3783,12 +4079,14 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
       document.querySelectorAll('.top-nav-tab-btn').forEach(function(btn) {
         var target = btn.getAttribute('data-tab');
         if (target === tabId) {
-          btn.classList.add('active', 'bg-gradient-to-r', 'from-indigo-600', 'to-purple-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-indigo-500/25', 'border-indigo-400/40');
-          btn.classList.remove('text-slate-300', 'text-amber-300', 'text-pink-300');
+          btn.classList.add('active', 'bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-indigo-500/25', 'border-indigo-400/40');
+          btn.classList.remove('text-slate-300', 'text-amber-300', 'text-pink-300', 'text-sky-300');
         } else {
-          btn.classList.remove('active', 'bg-gradient-to-r', 'from-indigo-600', 'to-purple-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-indigo-500/25', 'border-indigo-400/40');
+          btn.classList.remove('active', 'bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-indigo-500/25', 'border-indigo-400/40');
           if (target === 'bootcamp') {
             btn.classList.add('text-amber-300');
+          } else if (target === 'insights') {
+            btn.classList.add('text-sky-300');
           } else if (target === 'registro') {
             btn.classList.add('text-pink-300');
           } else {
@@ -4768,7 +5066,7 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
         `;
       } else {
         heroPhotoHtml = `
-          <div class="w-32 h-32 mx-auto rounded-3xl p-1.5 shadow-xl bg-gradient-to-tr ${speaker.gradient || 'from-indigo-600 to-purple-600'}">
+          <div class="w-32 h-32 mx-auto rounded-3xl p-1.5 shadow-xl bg-gradient-to-tr ${speaker.gradient || 'from-blue-600 to-indigo-600'}">
             <div class="w-full h-full rounded-[20px] bg-slate-900 flex items-center justify-center text-white font-black text-3xl">
               ${speaker.initials || 'SP'}
             </div>
@@ -5568,6 +5866,237 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
     </div>
   </div>
 </div>
+
+
+<script id="uxEnhancements">
+(function () {
+  var LANG = (document.documentElement.lang || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+  var T = {"nav": "Insights", "nav_sub": "Galería • Recaps", "pill": "Galería · Insights", "h2a": "Insights &", "h2b": "Galería", "intro": "Revive lo mejor del Bootcamp Lab: reels con aprendizajes clave, frases que inspiran y las diapositivas oficiales de cada Master Class.", "reels_t": "Reels · Recap de Master Classes", "reels_s": "Aprendizajes en 80 segundos, directo de los ponentes.", "v1": "Cristian Gutiérrez · Recap Insights", "v1s": "Lo que nadie ve, tú lo puedes convertir en oportunidad", "v2": "Jefferson Avilez · Recap Insights", "v2s": "Unlock your English: técnicas y estrategias", "ins_t": "Insights clave de los ponentes", "ins_s": "Desliza y descubre la idea fuerza de cada Master Class.", "view_mc": "Ver Master Class", "gal_t": "Galería de imágenes", "gal_s": "Toca cualquier imagen para verla en grande. Usa ← → para navegar.", "f_all": "Todo", "f_mc": "Master Classes", "f_bio": "Ponentes", "f_prog": "Programa", "close": "Cerrar", "prev": "Anterior", "next": "Siguiente", "count_s": "imágenes", "st_done": "FINALIZADO", "st_done_t": "Bootcamp Lab completado 🎉", "st_done_d": "Gracias por ser parte de las 8 Master Classes y la clausura en UTEC. Revive los mejores momentos en la galería de Insights.", "st_live": "EN VIVO AHORA", "st_live_t": "Master Class en vivo", "st_live_d": "La sesión está ocurriendo ahora mismo. ¡Entra y participa!", "st_next": "PRÓXIMA SESIÓN", "cta_ins": "Ver galería de Insights", "cta_mc": "Ver ponentes", "d": "Días", "h": "Horas", "m": "Min", "s": "Seg", "s1": "Master Classes", "s2": "Países", "s3": "Días de aprendizaje", "s4": "Clausura UTEC", "prog_l": "sesiones completadas", "b_done": "✓ Finalizada", "b_live": "● EN VIVO", "b_next": "Próxima", "tap": "Toca un ponente para ver su Master Class", "pulse_title": "Bootcamp Lab en movimiento"};
+  function $(id) { return document.getElementById(id); }
+  function safe(fn) { try { fn(); } catch (e) { console.warn('[ux]', e); } }
+  function icons() { if (window.lucide) lucide.createIcons(); }
+
+  /* ---------- Scroll progress ---------- */
+  safe(function () {
+    var bar = document.createElement('div'); bar.id = 'scrollProgress'; document.body.appendChild(bar);
+    function upd() {
+      var h = document.documentElement; var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  });
+
+  /* ---------- Reveal on scroll (scroll-based, sin dependencias) ---------- */
+  var pending = [];
+  function revealScan() {
+    document.querySelectorAll('.tab-pane .glass-card:not(.reveal-done), .reveal:not(.reveal-done)').forEach(function (el) {
+      el.classList.add('reveal-done');
+      if (el.closest('#bootcampModal')) return;
+      el.classList.add('reveal'); pending.push(el);
+    });
+    revealCheck();
+  }
+  function revealCheck() {
+    var vh = window.innerHeight || 800;
+    pending = pending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) return true;           // pestaña oculta: esperar
+      if (r.top < vh - 40 && r.bottom > 0) {
+        el.classList.add('in');
+        setTimeout(function () { el.classList.remove('reveal', 'in'); }, 900);
+        return false;
+      }
+      return true;
+    });
+  }
+  window.addEventListener('scroll', revealCheck, { passive: true });
+  window.addEventListener('resize', revealCheck);
+  var _show = window.showTab;
+  if (typeof _show === 'function') {
+    window.showTab = function () { var r = _show.apply(this, arguments); setTimeout(revealScan, 60); setTimeout(revealCheck, 400); return r; };
+  }
+  setTimeout(revealScan, 200); setTimeout(revealCheck, 700);
+  setInterval(revealCheck, 1500);
+
+  /* ---------- Bootcamp dinámico ---------- */
+  var SCHED = ['2026-11-30T16:00:00-05:00', '2026-11-30T16:30:00-05:00', '2026-12-02T16:00:00-05:00', '2026-12-04T16:00:00-05:00',
+               '2026-12-07T16:00:00-05:00', '2026-12-08T16:00:00-05:00', '2026-12-09T16:00:00-05:00', '2026-12-10T16:00:00-05:00',
+               '2026-12-19T08:00:00-05:00'].map(function (s) { return new Date(s).getTime(); });
+  var DUR = [3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3 * 3600e3];
+  function st(i) { var n = Date.now(); if (n < SCHED[i]) return 'next'; if (n <= SCHED[i] + DUR[i]) return 'live'; return 'done'; }
+  function nextIdx() { for (var i = 0; i < SCHED.length; i++) if (st(i) !== 'done') return i; return -1; }
+
+  safe(function () {
+    if (typeof bootcampSpeakersData === 'undefined') return;
+    // marquee
+    var tr = $('bcTrack');
+    if (tr) {
+      var cards = bootcampSpeakersData.map(function (s, i) {
+        if (s.id === 'clausura-utec') return '';
+        return '<button type="button" onclick="openBootcampModal(' + i + ')" class="shrink-0 flex items-center gap-3 pl-2 pr-5 py-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/10 hover:border-amber-400/60 transition-all cursor-pointer">' +
+          '<img src="' + s.avatar + '" alt="' + s.name + '" loading="lazy" class="w-11 h-11 rounded-xl object-cover border-2 border-amber-400/70" />' +
+          '<span class="text-left"><span class="block text-xs font-black text-white whitespace-nowrap">' + s.flag + ' ' + s.name + '</span><span class="block text-[10px] text-blue-300 font-mono whitespace-nowrap">' + s.badgeDate + '</span></span></button>';
+      }).join('');
+      tr.innerHTML = cards + cards;
+    }
+    // counters
+    var cio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var el = e.target, to = +el.getAttribute('data-count'), t0 = performance.now();
+        (function tick(t) { var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+      });
+    }, { threshold: 0.4 }) : null;
+    document.querySelectorAll('#bootcampPulse [data-count]').forEach(function (el) {
+      if (cio) cio.observe(el); else el.textContent = el.getAttribute('data-count');
+    });
+    // badges en la lista de ponentes
+    document.querySelectorAll('#tab-bootcamp button[onclick^="openBootcampModal("]').forEach(function (b) {
+      if (!b.querySelector('h5')) return;
+      var m = /openBootcampModal\((\d+)\)/.exec(b.getAttribute('onclick')); if (!m) return;
+      b.setAttribute('data-bc', m[1]);
+      var row = b.querySelector('span.font-mono'); if (row) { var sp = document.createElement('span'); sp.className = 'bc-badge'; row.insertAdjacentElement('afterend', sp); }
+    });
+  });
+
+  function renderBootcamp() {
+    safe(function () {
+      var n = nextIdx(), total = SCHED.length, done = 0;
+      for (var i = 0; i < total; i++) if (st(i) === 'done') done++;
+      var pill = $('bcStatusPill'); if (!pill) return;
+      var ttl = $('bcStatusTitle'), dsc = $('bcStatusDesc'), cd = $('bcCountdown'), cta = $('bcCtaMain');
+      if (n === -1) {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        pill.innerHTML = '✓ ' + T.st_done; ttl.textContent = T.st_done_t; dsc.textContent = T.st_done_d; cd.classList.add('hidden');
+        cta.innerHTML = '<i data-lucide="images" class="w-4 h-4"></i><span>' + T.cta_ins + '</span>'; cta.onclick = function () { showTab('insights', true); };
+      } else if (st(n) === 'live') {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black tracking-wider bg-red-500/20 text-red-300 border border-red-400/40 bc-live';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>' + T.st_live;
+        ttl.textContent = bootcampSpeakersData[n].name + ' · ' + bootcampSpeakersData[n].topic; dsc.textContent = T.st_live_d; cd.classList.add('hidden');
+        cta.innerHTML = '<i data-lucide="radio" class="w-4 h-4"></i><span>' + T.view_mc + '</span>'; cta.onclick = function () { openBootcampModal(n); };
+      } else {
+        var s = bootcampSpeakersData[n];
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40';
+        pill.innerHTML = '⏱ ' + T.st_next; ttl.textContent = s.name + ' · ' + s.topic; dsc.textContent = s.date + ' • ' + s.time + ' (PET)';
+        cd.classList.remove('hidden');
+        var diff = Math.max(0, SCHED[n] - Date.now());
+        $('bcD').textContent = String(Math.floor(diff / 864e5)).padStart(2, '0');
+        $('bcH').textContent = String(Math.floor(diff % 864e5 / 36e5)).padStart(2, '0');
+        $('bcM').textContent = String(Math.floor(diff % 36e5 / 6e4)).padStart(2, '0');
+        $('bcS').textContent = String(Math.floor(diff % 6e4 / 1e3)).padStart(2, '0');
+        cta.innerHTML = '<i data-lucide="calendar-check" class="w-4 h-4"></i><span>' + T.view_mc + '</span>'; cta.onclick = function () { openBootcampModal(n); };
+      }
+      var pct = Math.round(done / total * 100);
+      $('bcProgBar').style.width = pct + '%'; $('bcProgPct').textContent = pct + '%';
+      $('bcProgLabel').textContent = done + ' / ' + total + ' ' + T.prog_l;
+      document.querySelectorAll('#tab-bootcamp [data-bc]').forEach(function (b) {
+        var i = +b.getAttribute('data-bc'), s = st(i), tag = b.querySelector('.bc-badge'); if (!tag) return;
+        if (s === 'done') { tag.className = 'bc-badge text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 ml-1'; tag.textContent = T.b_done; }
+        else if (s === 'live') { tag.className = 'bc-badge text-[9px] font-black px-1.5 py-0.5 rounded bg-red-500/25 text-red-300 border border-red-400/40 ml-1 bc-live'; tag.textContent = T.b_live; }
+        else if (i === n) { tag.className = 'bc-badge text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 ml-1'; tag.textContent = T.b_next; }
+        else tag.textContent = '';
+      });
+      icons();
+    });
+  }
+  renderBootcamp(); setInterval(function () { var n = nextIdx(); if (n !== -1 && st(n) === 'next') renderBootcamp(); }, 1000);
+  setInterval(renderBootcamp, 30000);
+
+  /* ---------- Insights: quotes ---------- */
+  safe(function () {
+    var box = $('insQuotes'); if (!box || typeof bootcampSpeakersData === 'undefined') return;
+    box.innerHTML = bootcampSpeakersData.map(function (s, i) {
+      if (s.id === 'clausura-utec') return '';
+      return '<article class="w-[86%] sm:w-[380px] glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 border border-indigo-400/25">' +
+        '<div class="flex items-center gap-3"><img src="' + s.avatar + '" alt="' + s.name + '" loading="lazy" class="w-12 h-12 rounded-2xl object-cover border-2 border-indigo-400/70" />' +
+        '<div class="min-w-0"><h4 class="text-sm font-black text-white truncate">' + s.flag + ' ' + s.name + '</h4><p class="text-[11px] text-blue-300 truncate">' + s.role + '</p></div></div>' +
+        '<div><div class="text-3xl leading-none text-indigo-400 font-serif">“</div><blockquote class="text-base font-bold text-white leading-snug -mt-1">' + s.quote + '</blockquote></div>' +
+        '<div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase text-amber-300 truncate">' + s.topic + '</span>' +
+        '<button type="button" onclick="openBootcampModal(' + i + ')" class="shrink-0 text-xs font-bold text-indigo-200 hover:text-white cursor-pointer">' + T.view_mc + ' →</button></div></article>';
+    }).join('');
+  });
+  window.insScroll = function (d) { var b = $('insQuotes'); if (b) b.scrollBy({ left: d * 400, behavior: 'smooth' }); };
+
+  /* ---------- Insights: gallery + lightbox ---------- */
+  var P = 'assets/bootcamp-slides/';
+  var NAMES = ['Karla Calderón', 'Cristian Gutiérrez', 'Pedro Crisóstomo', 'Nataly Napanga', 'Melanie Almeyda', 'Jorge Escalante', 'Andrea Vivas', 'Jefferson Avilez'];
+  var FILES = ['karla-calderon', 'cristian-gutierrez', 'pedro-crisostomo', 'nataly-napanga', 'melanie-almeyda', 'jorge-escalante', 'andrea-vivas', 'jefferson-avilez'];
+  var W = 'assets/wrap/';
+  var wrapItems = [
+    { src: W + '01-clausura-portada.jpg', t: LANG === 'en' ? 'Closing Opportuneur Bootcamp Lab · UTEC' : 'Clausura Opportuneur Bootcamp Lab · UTEC', c: 'wrap' },
+    { src: W + '02-dos-semanas-aprendizaje.jpg', t: LANG === 'en' ? '2 weeks of learning · Learn, Connect, Launch' : '2 semanas de aprendizaje · Aprende, Conecta, Emprende', c: 'wrap' },
+    { src: W + '03-equipo-gracias.jpg', t: LANG === 'en' ? 'Team · Thank you for joining us' : 'Equipo · Gracias por acompañarnos', c: 'wrap' },
+    { src: W + '04-auditorio-utec.jpg', t: LANG === 'en' ? 'We gathered at UTEC Auditorium, Lima' : 'Nos reunimos en el Auditorio UTEC, Lima', c: 'wrap' },
+    { src: W + '05-ocho-speakers-dos-semanas.jpg', t: LANG === 'en' ? '8 speakers, 2 weeks · Live & 100% virtual' : '8 speakers, 2 semanas · En vivo y 100% virtual', c: 'wrap' },
+    { src: W + '06-regalos-navidenos-ylai.jpg', t: LANG === 'en' ? 'We closed with Christmas gifts · Thank you, YLAI!' : 'Cerramos con regalos navideños · ¡Gracias, YLAI!', c: 'wrap' }
+  ];
+  var items = wrapItems.concat([
+    { src: P + '01-cronograma-general.jpg', t: LANG === 'en' ? 'General schedule' : 'Cronograma general', c: 'prog' },
+    { src: P + '18-clausura-utec.jpg', t: LANG === 'en' ? 'UTEC closing' : 'Clausura UTEC', c: 'prog' }
+  ]);
+  FILES.forEach(function (f, i) {
+    var a = String(i * 2 + 2).padStart(2, '0'), b = String(i * 2 + 3).padStart(2, '0');
+    items.push({ src: P + a + '-' + f + '-class.jpg', t: NAMES[i] + ' · Master Class', c: 'mc' });
+    items.push({ src: P + b + '-' + f + '-bio.jpg', t: NAMES[i] + (LANG === 'en' ? ' · Speaker' : ' · Ponente'), c: 'bio' });
+  });
+  var filter = 'all', view = [], cur = 0;
+  function renderGal() {
+    var grid = $('galGrid'); if (!grid) return;
+    view = items.filter(function (x) { return filter === 'all' || x.c === filter; });
+    grid.innerHTML = view.map(function (x, i) {
+      return '<button type="button" class="gal-item aspect-[4/5] cursor-pointer text-left" onclick="galOpen(' + i + ')" aria-label="' + x.t + '">' +
+        '<img src="' + x.src + '" alt="' + x.t + '" loading="lazy" />' +
+        '<span class="absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-slate-950/95 to-transparent text-[11px] font-bold text-white">' + x.t + '</span></button>';
+    }).join('');
+    var c = $('galCount'); if (c) c.textContent = view.length + ' ' + T.count_s;
+  }
+  safe(function () {
+    renderGal();
+    var f = $('galFilters');
+    if (f) f.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f]'); if (!b) return; filter = b.getAttribute('data-f');
+      f.querySelectorAll('.gal-chip').forEach(function (x) { x.classList.toggle('active', x === b); }); renderGal();
+    });
+    var lb = document.createElement('div'); lb.id = 'galLightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button type="button" id="galClose" aria-label="' + T.close + '" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl cursor-pointer">✕</button>' +
+      '<button type="button" id="galPrev" aria-label="' + T.prev + '" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-indigo-500/50 text-white text-xl cursor-pointer">‹</button>' +
+      '<figure class="max-h-full flex flex-col items-center"><img id="galImg" alt="" class="max-h-[80vh] max-w-full rounded-2xl border border-indigo-400/40 shadow-2xl shadow-indigo-900/50" /><figcaption id="galCap" class="mt-3 text-sm font-bold text-white text-center"></figcaption></figure>' +
+      '<button type="button" id="galNext" aria-label="' + T.next + '" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-indigo-500/50 text-white text-xl cursor-pointer">›</button>';
+    document.body.appendChild(lb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) galClose(); });
+    $('galClose').onclick = galClose; $('galPrev').onclick = function () { galStep(-1); }; $('galNext').onclick = function () { galStep(1); };
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') galClose(); else if (e.key === 'ArrowLeft') galStep(-1); else if (e.key === 'ArrowRight') galStep(1);
+    });
+    var sx = 0; lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) galStep(dx > 0 ? -1 : 1); });
+  });
+  function galShow() { var x = view[cur]; if (!x) return; $('galImg').src = x.src; $('galImg').alt = x.t; $('galCap').textContent = x.t + '  ·  ' + (cur + 1) + '/' + view.length; }
+  window.galOpen = function (i) { cur = i; galShow(); $('galLightbox').classList.add('open'); document.body.style.overflow = 'hidden'; };
+  window.galOpenWrap = function (i) { view = wrapItems.slice(); cur = i || 0; galShow(); $('galLightbox').classList.add('open'); document.body.style.overflow = 'hidden'; };
+  function galClose() { $('galLightbox').classList.remove('open'); document.body.style.overflow = ''; }
+  function galStep(d) { cur = (cur + d + view.length) % view.length; galShow(); }
+
+
+  /* ---------- Bootcamp Week Filter ---------- */
+  window.filterBootcampWeek = function (mode, btn) {
+    var wrap = $('bcWeekFilter');
+    if (wrap) wrap.querySelectorAll('.gal-chip').forEach(function (b) { b.classList.toggle('active', b === btn); });
+    var w1 = $('bcWeek1'), w2 = $('bcWeek2'), utec = $('bcClausuraCard');
+    var grid = w1 && w1.parentElement;
+    if (w1) w1.classList.toggle('hidden', mode === 'w2' || mode === 'utec');
+    if (w2) w2.classList.toggle('hidden', mode === 'w1' || mode === 'utec');
+    if (utec) utec.classList.toggle('hidden', mode === 'w1' || mode === 'w2');
+    if (grid) {
+      if (mode === 'w1' || mode === 'w2') { grid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-2'); grid.classList.add('max-w-2xl', 'mx-auto'); }
+      else { grid.classList.add('sm:grid-cols-2', 'lg:grid-cols-2'); grid.classList.remove('max-w-2xl', 'mx-auto'); }
+    }
+  };
+
+  icons();
+})();
+</script>
 
 </body>
 </html>
