@@ -2510,7 +2510,7 @@
             30 NOV – 10 DIC · 4:00–5:00 P.M. (HORA PERÚ)
           </div>
           <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium leading-relaxed">
-            Revisa las fechas aquí 👇 • Conoce las 8 Master Classes, ponentes internacionales y la clausura presencial en UTEC.
+            Revisa las fechas aquí 👇 • Conoce las 7 Master Classes, ponentes internacionales y la clausura presencial en UTEC.
           </p>
         </div>
 
@@ -2537,8 +2537,8 @@
                 </div>
               </div>
               <div class="md:col-span-2 grid grid-cols-2 gap-3">
-                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="8">0</div><div class="text-[11px] text-blue-300 font-semibold">Master Classes</div></div>
-                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="4">0</div><div class="text-[11px] text-blue-300 font-semibold">Países</div></div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="7">0</div><div class="text-[11px] text-blue-300 font-semibold">Master Classes</div></div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="3">0</div><div class="text-[11px] text-blue-300 font-semibold">Países</div></div>
                 <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center"><div class="text-3xl font-black text-white font-mono" data-count="11">0</div><div class="text-[11px] text-blue-300 font-semibold">Días de aprendizaje</div></div>
                 <div class="rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-500/10 border border-amber-400/30 p-4 text-center"><div class="text-3xl font-black text-amber-300 font-mono" data-count="1">0</div><div class="text-[11px] text-amber-200 font-semibold">Clausura UTEC</div></div>
               </div>
@@ -2710,7 +2710,7 @@
               </div>
               <button type="button" onclick="openBootcampModal(0)" class="w-full mb-5 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-amber-500/20 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 group cursor-pointer border border-amber-300/60">
                 <i data-lucide="sparkles" class="w-4 h-4 text-slate-950"></i>
-                <span>Ver los 8 Ponentes y Master Classes</span>
+                <span>Ver los 7 Ponentes y Master Classes</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
               </button>
               
@@ -2888,195 +2888,184 @@
             </p>
           </div>
 
-                    <!-- Filtro dinámico de semanas -->
-          <div id="bcWeekFilter" class="flex flex-wrap items-center justify-center gap-2 mb-8 relative z-10">
+                              <!-- Filtro unificado de tarjetas -->
+          <div id="bcWeekFilter" class="flex flex-wrap items-center justify-center gap-2 mb-7 relative z-10">
             <button type="button" onclick="filterBootcampWeek('all', this)" class="gal-chip active px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Todas (8)</button>
-            <button type="button" onclick="filterBootcampWeek('w1', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Semana 1 · Nov 30 – Dic 4</button>
-            <button type="button" onclick="filterBootcampWeek('w2', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Semana 2 · Dic 7 – Dic 10</button>
+            <button type="button" onclick="filterBootcampWeek('w1', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Semana 1 · 4 sesiones</button>
+            <button type="button" onclick="filterBootcampWeek('w2', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Semana 2 · 3 sesiones</button>
             <button type="button" onclick="filterBootcampWeek('utec', this)" class="gal-chip px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-200 border border-white/15 cursor-pointer">Clausura UTEC</button>
           </div>
 
-          <!-- Grid: Semana 1 & Semana 2 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 relative z-10 mb-10 items-stretch">
-            
-            <!-- SEMANA 1 -->
-            <div id="bcWeek1" class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
+          <!-- Unified 4x2 Interactive Cards Grid -->
+          <div id="bcUnifiedGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 relative z-10 mb-8">
+            <button type="button" data-bc-week="w1" onclick="openBootcampModal(0)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-amber-400 hover:shadow-amber-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
               <div>
-                <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-                  <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                    <h4 class="text-base sm:text-lg font-black text-amber-300 uppercase tracking-wider">SEMANA 1</h4>
-                  </div>
-                  <span class="text-xs font-mono font-semibold text-blue-300 bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-400/20">30 Nov – 4 Dic</span>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-amber-400/15 text-amber-300 border-amber-400/35">SEMANA 1</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">LUN 30 NOV · 4–5 PM</span>
                 </div>
-
-                <div class="space-y-3.5">
-                  <!-- Ponente 1: Karla Calderón -->
-                  <button type="button" onclick="openBootcampModal(0)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
-                        <img src="assets/speaker-karla-calderon.jpg" alt="Karla Calderón" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇵🇪</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">LUN 30 NOV · 4–5 PM</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors truncate">Karla Calderón</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Emprendimiento Azul: Retos y oportunidades</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  <!-- Ponente 2: Cristian Gutiérrez -->
-                  <button type="button" onclick="openBootcampModal(1)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
-                        <img src="assets/speaker-cristian-gutierrez.jpg" alt="Cristian Gutiérrez" class="w-full h-full object-cover object-[53%_20%] group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇵🇪</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">LUN 30 NOV · 4:30 PM</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors truncate">Cristian Gutiérrez</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Lo que nadie ve, tú lo puedes convertir en oportunidad</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  <!-- Ponente 3: Pedro Crisóstomo -->
-                  <button type="button" onclick="openBootcampModal(2)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
-                        <img src="assets/speaker-pedro-crisostomo.jpg" alt="Pedro Crisóstomo" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇵🇪</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">MIÉ 2 DIC · 4–5 PM</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors truncate">Pedro Crisóstomo</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Superinteligencia Artificial: Reflexionar, crear y competir</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  <!-- Ponente 4: Nataly Napanga -->
-                  <button type="button" onclick="openBootcampModal(3)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-amber-400/60 shadow-md">
-                        <img src="assets/speaker-nataly-napanga.jpg" alt="Nataly Napanga" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇵🇪</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">VIE 4 DIC · 4–5 PM</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors truncate">Nataly Napanga</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Emprender en Salud: Vocación, innovación y sostenibilidad</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0"></i>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-karla-calderon.jpg" alt="Karla Calderón" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇵🇪</span>
                   </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Karla Calderón</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">CEO PAKUCHA · YLAI 2024</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Emprendimiento Azul: Retos y oportunidades</p>
                 </div>
               </div>
-            </div>
-
-            <!-- SEMANA 2 -->
-            <div id="bcWeek2" class="rounded-2xl bg-slate-950/60 border border-blue-500/30 p-4 sm:p-5 lg:p-6 backdrop-blur-md flex flex-col justify-between h-full">
-              <div>
-                <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-                  <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-blue-400"></span>
-                    <h4 class="text-base sm:text-lg font-black text-blue-300 uppercase tracking-wider">SEMANA 2</h4>
-                  </div>
-                  <span class="text-xs font-mono font-semibold text-blue-300 bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-400/20">7 Dic – 10 Dic</span>
-                </div>
-
-                <div class="space-y-3.5">
-                  <!-- Ponente 5: Melanie Almeyda -->
-                  <button type="button" onclick="openBootcampModal(4)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
-                        <img src="assets/speaker-melanie-almeyda.jpg" alt="Melanie Almeyda" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇵🇪</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-blue-300 bg-blue-400/10 px-2 py-0.5 rounded">LUN 7 DIC · 4–5 PM</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-blue-300 transition-colors truncate">Melanie Almeyda</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">De Usuario a Arquitecto de IA: Automatiza y escala</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  <!-- Ponente 6: Jorge Escalante -->
-                  <button type="button" onclick="openBootcampModal(5)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
-                        <img src="assets/speaker-jorge-escalante.jpg" alt="Jorge Escalante" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇸🇻</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-blue-300 bg-blue-400/10 px-2 py-0.5 rounded">MAR 8 DIC · 4–5 PM</span>
-                          <span class="text-[9px] font-bold text-blue-200 bg-blue-600/30 px-1.5 py-0.5 rounded">INTERNACIONAL</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-blue-300 transition-colors truncate">Jorge Escalante</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Marketing Digital con IA: Del caos al proceso</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  <!-- Ponente 7: Andrea Vivas -->
-                  <button type="button" onclick="openBootcampModal(6)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
-                        <div class="w-full h-full bg-gradient-to-br from-blue-600/40 to-indigo-700/50 flex items-center justify-center text-sm font-black text-blue-100">AV</div>
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇻🇪</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-blue-300 bg-blue-400/10 px-2 py-0.5 rounded">MIÉ 9 DIC · 4–5 PM</span>
-                          <span class="text-[9px] font-bold text-blue-200 bg-blue-600/30 px-1.5 py-0.5 rounded">INTERNACIONAL</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-blue-300 transition-colors truncate">Andrea Vivas</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Small Words, Big Impact: Idiomas personalizados</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  <!-- Ponente 8: Jefferson Avilez -->
-                  <button type="button" onclick="openBootcampModal(7)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
-                        <img src="assets/speaker-jefferson-avilez.jpg" alt="Jefferson Avilez" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                        <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇪🇨</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span class="text-[10px] font-mono font-bold text-blue-300 bg-blue-400/10 px-2 py-0.5 rounded">JUE 10 DIC · 4–5 PM</span>
-                          <span class="text-[9px] font-bold text-blue-200 bg-blue-600/30 px-1.5 py-0.5 rounded">INTERNACIONAL</span>
-                        </div>
-                        <h5 class="text-sm font-bold text-white group-hover:text-blue-300 transition-colors truncate">Jefferson Avilez</h5>
-                        <p class="text-xs text-slate-300 truncate font-semibold">Unlock Your English: Técnicas y estrategias</p>
-                      </div>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0"></i>
-                  </button>
-
-                  </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
               </div>
-            </div>
-
+            </button>
+            <button type="button" data-bc-week="w1" onclick="openBootcampModal(1)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-amber-400 hover:shadow-amber-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-amber-400/15 text-amber-300 border-amber-400/35">SEMANA 1</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">LUN 30 NOV · 4:30 PM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-cristian-gutierrez.jpg" alt="Cristian Gutiérrez" loading="lazy" class="w-full h-full object-cover object-[53%_20%] group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇵🇪</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Cristian Gutiérrez</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Fundador & CEO RONIN</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Lo que nadie ve, conviértelo en oportunidad</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
+            <button type="button" data-bc-week="w1" onclick="openBootcampModal(2)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-amber-400 hover:shadow-amber-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-amber-400/15 text-amber-300 border-amber-400/35">SEMANA 1</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">MIÉ 2 DIC · 4–5 PM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-pedro-crisostomo.jpg" alt="Pedro Crisóstomo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇵🇪</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Pedro Crisóstomo</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Docente PUCP y UTEC</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Superinteligencia Artificial: Crear y competir</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
+            <button type="button" data-bc-week="w1" onclick="openBootcampModal(3)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-amber-400 hover:shadow-amber-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-amber-400/15 text-amber-300 border-amber-400/35">SEMANA 1</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">VIE 4 DIC · 4–5 PM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-nataly-napanga.jpg" alt="Nataly Napanga" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇵🇪</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Nataly Napanga</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Co-Directora & CEO Splendia</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Emprender en Salud: Vocación y sostenibilidad</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
+            <button type="button" data-bc-week="w2" onclick="openBootcampModal(4)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-sky-400 hover:shadow-sky-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-sky-400/15 text-sky-300 border-sky-400/35">SEMANA 2</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">LUN 7 DIC · 4–5 PM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-sky-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-melanie-almeyda.jpg" alt="Melanie Almeyda" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇵🇪</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Melanie Almeyda</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Fundadora & CEO Polyglot Map</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">De Usuario a Arquitecto de SI</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
+            <button type="button" data-bc-week="w2" onclick="openBootcampModal(5)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-sky-400 hover:shadow-sky-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-sky-400/15 text-sky-300 border-sky-400/35">SEMANA 2</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">MAR 8 DIC · 4–5 PM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-sky-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-jorge-escalante.jpg" alt="Jorge Escalante" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇸🇻</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Jorge Escalante</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Director Protolab · Internacional</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Marketing Digital con SI: Del caos al proceso</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
+            <button type="button" data-bc-week="w2" onclick="openBootcampModal(6)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-blue-950/60 via-slate-950/75 to-slate-950/90 border-indigo-400/25 hover:border-sky-400 hover:shadow-sky-500/20 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-sky-400/15 text-sky-300 border-sky-400/35">SEMANA 2</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">JUE 10 DIC · 4–5 PM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-sky-400/70 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/speaker-jefferson-avilez.jpg" alt="Jefferson Avilez" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇪🇨</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Jefferson Avilez</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Mr. Jeff English · Internacional</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Unlock Your English: Técnicas y estrategias</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
+            <button type="button" data-bc-week="utec" onclick="openBootcampModal(7)" class="bc-speaker-card text-left rounded-2xl border bg-gradient-to-b from-amber-500/20 via-blue-950/75 to-slate-950/90 border-amber-400/50 hover:border-amber-300 hover:shadow-amber-400/25 p-4 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl cursor-pointer group relative overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between gap-1.5 mb-3">
+                  <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider border bg-amber-400 text-slate-950 border-amber-300 font-black">CLAUSURA</span>
+                  <span class="text-[9px] font-mono text-slate-300 truncate">SÁB 19 DIC · 8:00 AM</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-amber-300 shadow-lg mb-3 bg-slate-900">
+                    <img src="assets/wrap/01-clausura-portada.jpg" alt="Clausura UTEC" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <span class="absolute bottom-1 right-1 text-xs leading-none bg-slate-950/80 rounded-md px-1 py-0.5 border border-white/15">🇵🇪</span>
+                  </div>
+                  <h5 class="text-sm sm:text-base font-black text-white group-hover:text-amber-300 transition-colors leading-tight">Clausura UTEC</h5>
+                  <p class="text-[11px] text-blue-300 font-semibold mt-0.5 line-clamp-1">Aula Magna · Barranco, Lima</p>
+                  <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-snug line-clamp-2">Cierre presencial, certificados y regalos YLAI</p>
+                </div>
+              </div>
+              <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-bold">✓ Finalizada</span>
+                <span class="font-bold text-amber-300 group-hover:translate-x-0.5 transition-transform">Ver ficha →</span>
+              </div>
+            </button>
           </div>
 
           <!-- Featured: Clausura Presencial UTEC -->
@@ -3098,7 +3087,7 @@
             </div>
 
             <div class="flex items-center gap-3 shrink-0 w-full md:w-auto">
-              <button type="button" onclick="openBootcampModal(8)" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <button type="button" onclick="openBootcampModal(7)" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <i data-lucide="eye" class="w-4 h-4 text-amber-400"></i> Ver Diapositiva
               </button>
               <a href="https://luma.com/gpvycvz7" target="_blank" rel="noopener noreferrer" class="flex-1 md:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-amber-500/25 hover:brightness-110 transition-all flex items-center justify-center gap-1.5">
@@ -3193,8 +3182,8 @@
                 <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
                   <span class="text-base">📱</span>
                   <div class="min-w-0">
-                    <h5 class="text-xs font-bold text-white">IA &amp; Herramientas digitales</h5>
-                    <p class="text-[11px] text-slate-300 leading-snug">Plan de contenidos 30 días con redes sociales e IA responsable.</p>
+                    <h5 class="text-xs font-bold text-white">SI &amp; Herramientas digitales</h5>
+                    <p class="text-[11px] text-slate-300 leading-snug">Plan de contenidos 30 días con redes sociales y superinteligencia responsable.</p>
                   </div>
                 </div>
 
@@ -3267,7 +3256,7 @@
           <button type="button" data-mc="all" onclick="filterMasterClasses('all', this)" class="mc-pill active px-5 py-2 rounded-full text-xs sm:text-sm font-black bg-[#ffd600] text-[#071449] shadow-md transition-all cursor-pointer">Todos</button>
           <button type="button" data-mc="forum" onclick="filterMasterClasses('forum', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Forum</button>
           <button type="button" data-mc="emprendimiento" onclick="filterMasterClasses('emprendimiento', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Emprendimiento</button>
-          <button type="button" data-mc="ia" onclick="filterMasterClasses('ia', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">IA &amp; Tech</button>
+          <button type="button" data-mc="ia" onclick="filterMasterClasses('ia', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">SI &amp; Tech</button>
           <button type="button" data-mc="salud" onclick="filterMasterClasses('salud', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Salud</button>
           <button type="button" data-mc="marketing" onclick="filterMasterClasses('marketing', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Marketing</button>
           <button type="button" data-mc="idiomas" onclick="filterMasterClasses('idiomas', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Idiomas</button>
@@ -5458,7 +5447,7 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
         avatar: "assets/speaker-melanie-almeyda.jpg",
         slideClass: "assets/bootcamp-slides/10-melanie-almeyda-class.jpg",
         slideBio: "assets/bootcamp-slides/11-melanie-almeyda-bio.jpg",
-        topic: "DE USUARIO A ARQUITECTO DE IA",
+        topic: "DE USUARIO A ARQUITECTO DE SI",
         subtitle: "Automatiza procesos y escala tus oportunidades",
         quote: "Idiomas, tecnología e innovación para oportunidades globales.",
         points: [
@@ -5488,7 +5477,7 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
         avatar: "assets/speaker-jorge-escalante.jpg",
         slideClass: "assets/bootcamp-slides/12-jorge-escalante-class.jpg",
         slideBio: "assets/bootcamp-slides/13-jorge-escalante-bio.jpg",
-        topic: "MARKETING DIGITAL CON IA",
+        topic: "MARKETING DIGITAL CON SI",
         subtitle: "Potencia tu marketing: del caos al proceso",
         quote: "De la creación de marca al marketing, con clientes en EE. UU.",
         points: [
@@ -5503,36 +5492,6 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
           {
             title: "YLAI 2026",
             desc: "Seleccionado por el Departamento de Estado de EE. UU.; formado en Arizona State University."
-          }
-        ]
-      },
-      {
-        id: "andrea-vivas",
-        name: "Andrea Vivas",
-        role: "Fundadora · Bespoke Education",
-        country: "Venezuela",
-        flag: "🇻🇪",
-        date: "MIÉ 9 DIC",
-        time: "4:00 – 5:00 P.M.",
-        badgeDate: "9/12 | 4–5 PM",
-        avatar: "",
-        slideClass: "assets/bootcamp-slides/14-andrea-vivas-class.jpg",
-        slideBio: "assets/bootcamp-slides/15-andrea-vivas-bio.jpg",
-        topic: "SMALL WORDS, BIG IMPACT",
-        subtitle: "Idiomas personalizados para oportunidades globales",
-        quote: "Idiomas personalizados para oportunidades sin fronteras.",
-        points: [
-          {
-            title: "Bespoke Education",
-            desc: "Fundadora y Directora General de una academia de idiomas venezolana 100% remota."
-          },
-          {
-            title: "Aprendizaje personalizado",
-            desc: "Desarrolla habilidades comunicativas para el mundo globalizado."
-          },
-          {
-            title: "Becaria YLAI 2026",
-            desc: "Promueve que el talento latinoamericano acceda a empleos remotos y oportunidades globales."
           }
         ]
       },
@@ -5978,9 +5937,9 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
 
   /* ---------- Bootcamp dinámico ---------- */
   var SCHED = ['2026-11-30T16:00:00-05:00', '2026-11-30T16:30:00-05:00', '2026-12-02T16:00:00-05:00', '2026-12-04T16:00:00-05:00',
-               '2026-12-07T16:00:00-05:00', '2026-12-08T16:00:00-05:00', '2026-12-09T16:00:00-05:00', '2026-12-10T16:00:00-05:00',
+               '2026-12-07T16:00:00-05:00', '2026-12-08T16:00:00-05:00', '2026-12-10T16:00:00-05:00',
                '2026-12-19T08:00:00-05:00'].map(function (s) { return new Date(s).getTime(); });
-  var DUR = [3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3 * 3600e3];
+  var DUR = [3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3600e3, 3 * 3600e3];
   function st(i) { var n = Date.now(); if (n < SCHED[i]) return 'next'; if (n <= SCHED[i] + DUR[i]) return 'live'; return 'done'; }
   function nextIdx() { for (var i = 0; i < SCHED.length; i++) if (st(i) !== 'done') return i; return -1; }
 
@@ -6009,7 +5968,7 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
       if (cio) cio.observe(el); else el.textContent = el.getAttribute('data-count');
     });
     // badges en la lista de ponentes
-    document.querySelectorAll('#tab-bootcamp button[onclick^="openBootcampModal("]').forEach(function (b) {
+    document.querySelectorAll('#tab-bootcamp button[onclick^="openBootcampModal("]:not(.bc-speaker-card)').forEach(function (b) {
       if (!b.querySelector('h5')) return;
       var m = /openBootcampModal\((\d+)\)/.exec(b.getAttribute('onclick')); if (!m) return;
       b.setAttribute('data-bc', m[1]);
@@ -6077,8 +6036,8 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
 
   /* ---------- Insights: gallery + lightbox ---------- */
   var P = 'assets/bootcamp-slides/';
-  var NAMES = ['Karla Calderón', 'Cristian Gutiérrez', 'Pedro Crisóstomo', 'Nataly Napanga', 'Melanie Almeyda', 'Jorge Escalante', 'Andrea Vivas', 'Jefferson Avilez'];
-  var FILES = ['karla-calderon', 'cristian-gutierrez', 'pedro-crisostomo', 'nataly-napanga', 'melanie-almeyda', 'jorge-escalante', 'andrea-vivas', 'jefferson-avilez'];
+  var NAMES = ['Karla Calderón', 'Cristian Gutiérrez', 'Pedro Crisóstomo', 'Nataly Napanga', 'Melanie Almeyda', 'Jorge Escalante', 'Jefferson Avilez'];
+  var FILES = ['02-karla-calderon', '04-cristian-gutierrez', '06-pedro-crisostomo', '08-nataly-napanga', '10-melanie-almeyda', '12-jorge-escalante', '16-jefferson-avilez'];
   var W = 'assets/wrap/';
   var wrapItems = [
     { src: W + '01-clausura-portada.jpg', t: LANG === 'en' ? 'Closing Opportuneur Bootcamp Lab · UTEC' : 'Clausura Opportuneur Bootcamp Lab · UTEC', c: 'wrap' },
@@ -6093,9 +6052,10 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
     { src: P + '18-clausura-utec.jpg', t: LANG === 'en' ? 'UTEC closing' : 'Clausura UTEC', c: 'prog' }
   ]);
   FILES.forEach(function (f, i) {
-    var a = String(i * 2 + 2).padStart(2, '0'), b = String(i * 2 + 3).padStart(2, '0');
-    items.push({ src: P + a + '-' + f + '-class.jpg', t: NAMES[i] + ' · Master Class', c: 'mc' });
-    items.push({ src: P + b + '-' + f + '-bio.jpg', t: NAMES[i] + (LANG === 'en' ? ' · Speaker' : ' · Ponente'), c: 'bio' });
+    var num = parseInt(f.slice(0, 2), 10), slug = f.slice(3);
+    var a = String(num).padStart(2, '0'), b = String(num + 1).padStart(2, '0');
+    items.push({ src: P + a + '-' + slug + '-class.jpg', t: NAMES[i] + ' · Master Class', c: 'mc' });
+    items.push({ src: P + b + '-' + slug + '-bio.jpg', t: NAMES[i] + (LANG === 'en' ? ' · Speaker' : ' · Ponente'), c: 'bio' });
   });
   var filter = 'all', view = [], cur = 0;
   function renderGal() {
@@ -6141,20 +6101,17 @@ Un espacio de alto impacto que conecta el talento de América Latina con innovac
   window.filterBootcampWeek = function (mode, btn) {
     var wrap = $('bcWeekFilter');
     if (wrap) wrap.querySelectorAll('.gal-chip').forEach(function (b) { b.classList.toggle('active', b === btn); });
-    var w1 = $('bcWeek1'), w2 = $('bcWeek2'), utec = $('bcClausuraCard');
-    var grid = w1 && w1.parentElement;
-    if (w1) w1.classList.toggle('hidden', mode === 'w2' || mode === 'utec');
-    if (w2) w2.classList.toggle('hidden', mode === 'w1' || mode === 'utec');
+    document.querySelectorAll('#bcUnifiedGrid .bc-speaker-card').forEach(function (card) {
+      var w = card.getAttribute('data-bc-week');
+      card.classList.toggle('hidden', mode !== 'all' && w !== mode);
+    });
+    var utec = $('bcClausuraCard');
     if (utec) utec.classList.toggle('hidden', mode === 'w1' || mode === 'w2');
-    if (grid) {
-      if (mode === 'w1' || mode === 'w2') { grid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-2'); grid.classList.add('max-w-2xl', 'mx-auto'); }
-      else { grid.classList.add('sm:grid-cols-2', 'lg:grid-cols-2'); grid.classList.remove('max-w-2xl', 'mx-auto'); }
-    }
   };
 
 
   /* ---------- Master Classes Disponibles (YouTube Playlist Embed) ---------- */
-  var MC_DATA = [{"id": "eoRLbLlwOl0", "order": "Evento Inaugural", "cat": "forum", "catLabel": "🌐 Impact Forum", "dur": "3:58:35", "title": "OPPORTUNEUR IMPACT FORUM 2026", "speaker": "Polyglot Map & YLAI Alumni", "role": "Evento Internacional Completo · 5 Áreas", "avatar": "assets/logo-polyglot.png", "desc": "Grabación completa del foro internacional con paneles en vivo, emprendimiento, IA, salud y networking global."}, {"id": "eM0bC_BBRF4", "order": "Sesión 1", "cat": "emprendimiento", "catLabel": "🚀 Emprendimiento", "dur": "1:20:10", "title": "Emprendimiento Azul: Retos y oportunidades", "speaker": "Karla Calderón 🇵🇪", "role": "CEO de PAKUCHA · Bióloga marina YLAI 2024", "avatar": "assets/speaker-karla-calderon.jpg", "desc": "Ciencia, sostenibilidad e innovación aplicada al aprovechamiento responsable de recursos marinos y pesca artesanal."}, {"id": "wu3oWahe0pE", "order": "Sesión 2", "cat": "ia", "catLabel": "🤖 IA & Tech", "dur": "1:00:26", "title": "Superinteligencia Artificial", "speaker": "Pedro Crisóstomo 🇵🇪", "role": "Docente PUCP y UTEC · Fulbright / YLAI", "avatar": "assets/speaker-pedro-crisostomo.jpg", "desc": "Cómo reflexionar, crear y competir en la nueva era de la inteligencia artificial con impacto social y de negocios."}, {"id": "zPaxwlJil9Y", "order": "Sesión 3", "cat": "salud", "catLabel": "💚 Salud", "dur": "48:41", "title": "Emprender en Salud", "speaker": "Nataly Napanga 🇵🇪", "role": "Co-Directora & CEO Splendia · YLAI 2026", "avatar": "assets/speaker-nataly-napanga.jpg", "desc": "Vocación, innovación y modelos sostenibles para crear proyectos con verdadero impacto en bienestar y salud."}, {"id": "a8ONPl6kGjw", "order": "Sesión 4", "cat": "ia", "catLabel": "🤖 IA & Tech", "dur": "1:23:21", "title": "De Usuario a Arquitecto de IA", "speaker": "Melanie Almeyda 🇵🇪", "role": "Fundadora & CEO Polyglot Map · YLAI 2026", "avatar": "assets/speaker-melanie-almeyda.jpg", "desc": "Pasa de solo consumir herramientas a diseñar flujos, automatizaciones y soluciones reales escalables con IA."}, {"id": "HRWguns2kGM", "order": "Sesión 5", "cat": "marketing", "catLabel": "📣 Marketing", "dur": "1:50:03", "title": "Marketing Digital con IA", "speaker": "Jorge Escalante 🇸🇻", "role": "Director Protolab · YLAI Fellow 2026", "avatar": "assets/speaker-jorge-escalante.jpg", "desc": "Del caos al proceso: estrategias prácticas, contenido y sistemas de marketing digital potenciados con IA."}, {"id": "VIMgUoBt_y4", "order": "Sesión 6", "cat": "idiomas", "catLabel": "🇺🇸 Idiomas", "dur": "1:09:38", "title": "Unlock Your English", "speaker": "Jefferson Avilez 🇪🇨", "role": "Emprendedor & Educador · Mr. Jeff English", "avatar": "assets/speaker-jefferson-avilez.jpg", "desc": "Técnicas y estrategias prácticas para desbloquear tu inglés, vencer el miedo a hablar y abrir oportunidades globales."}];
+  var MC_DATA = [{"id": "eoRLbLlwOl0", "order": "Evento Inaugural", "cat": "forum", "catLabel": "🌐 Impact Forum", "dur": "3:58:35", "title": "OPPORTUNEUR IMPACT FORUM 2026", "speaker": "Polyglot Map & YLAI Alumni", "role": "Evento Internacional Completo · 5 Áreas", "avatar": "assets/logo-polyglot.png", "desc": "Grabación completa del foro internacional con paneles en vivo, emprendimiento, superinteligencia, salud y networking global."}, {"id": "eM0bC_BBRF4", "order": "Sesión 1", "cat": "emprendimiento", "catLabel": "🚀 Emprendimiento", "dur": "1:20:10", "title": "Emprendimiento Azul: Retos y oportunidades", "speaker": "Karla Calderón 🇵🇪", "role": "CEO de PAKUCHA · Bióloga marina YLAI 2024", "avatar": "assets/speaker-karla-calderon.jpg", "desc": "Ciencia, sostenibilidad e innovación aplicada al aprovechamiento responsable de recursos marinos y pesca artesanal."}, {"id": "wu3oWahe0pE", "order": "Sesión 2", "cat": "ia", "catLabel": "🤖 SI & Tech", "dur": "1:00:26", "title": "Superinteligencia Artificial", "speaker": "Pedro Crisóstomo 🇵🇪", "role": "Docente PUCP y UTEC · Fulbright / YLAI", "avatar": "assets/speaker-pedro-crisostomo.jpg", "desc": "Cómo reflexionar, crear y competir en la nueva era de la superinteligencia con impacto social y de negocios."}, {"id": "zPaxwlJil9Y", "order": "Sesión 3", "cat": "salud", "catLabel": "💚 Salud", "dur": "48:41", "title": "Emprender en Salud", "speaker": "Nataly Napanga 🇵🇪", "role": "Co-Directora & CEO Splendia · YLAI 2026", "avatar": "assets/speaker-nataly-napanga.jpg", "desc": "Vocación, innovación y modelos sostenibles para crear proyectos con verdadero impacto en bienestar y salud."}, {"id": "a8ONPl6kGjw", "order": "Sesión 4", "cat": "ia", "catLabel": "🤖 SI & Tech", "dur": "1:23:21", "title": "De Usuario a Arquitecto de SI", "speaker": "Melanie Almeyda 🇵🇪", "role": "Fundadora & CEO Polyglot Map · YLAI 2026", "avatar": "assets/speaker-melanie-almeyda.jpg", "desc": "Pasa de solo consumir herramientas a diseñar flujos, automatizaciones y soluciones reales escalables con SI."}, {"id": "HRWguns2kGM", "order": "Sesión 5", "cat": "marketing", "catLabel": "📣 Marketing", "dur": "1:50:03", "title": "Marketing Digital con SI", "speaker": "Jorge Escalante 🇸🇻", "role": "Director Protolab · YLAI Fellow 2026", "avatar": "assets/speaker-jorge-escalante.jpg", "desc": "Del caos al proceso: estrategias prácticas, contenido y sistemas de marketing digital potenciados con SI."}, {"id": "VIMgUoBt_y4", "order": "Sesión 6", "cat": "idiomas", "catLabel": "🇺🇸 Idiomas", "dur": "1:09:38", "title": "Unlock Your English", "speaker": "Jefferson Avilez 🇪🇨", "role": "Emprendedor & Educador · Mr. Jeff English", "avatar": "assets/speaker-jefferson-avilez.jpg", "desc": "Técnicas y estrategias prácticas para desbloquear tu inglés, vencer el miedo a hablar y abrir oportunidades globales."}];
   var mcFilter = 'all';
   var mcAvail = LANG === 'en' ? 'Available' : 'Disponible';
   var mcPlayLbl = LANG === 'en' ? 'Watch here' : 'Reproducir aquí';
