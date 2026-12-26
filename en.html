@@ -301,8 +301,9 @@
         <button type="button" onclick="showTab('speakers', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="speakers">
           Speakers
         </button>
-        <button type="button" onclick="showTab('networking', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-slate-300 hover:text-white hover:bg-white/[0.06]" data-tab="networking">
-          Networking
+        <button type="button" onclick="showTab('masterclasses', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-[#ffd600] hover:text-amber-200 hover:bg-white/[0.06] flex items-center gap-1.5" data-tab="masterclasses">
+          <span>Master Classes</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ffd600] animate-pulse"></span>
         </button>
         <button type="button" onclick="showTab('bootcamp', true)" class="top-nav-tab-btn px-2 2xl:px-3 py-1.5 rounded-full text-[11px] whitespace-nowrap font-medium transition-all duration-300 text-amber-300 hover:text-amber-200 hover:bg-white/[0.06] flex items-center gap-1.5" data-tab="bootcamp">
           <span>Bootcamp</span>
@@ -398,14 +399,9 @@
             </div>
           </button>
 
-          <button type="button" onclick="showTab('networking', true); closeMobileMenu();" class="mobile-nav-btn text-left p-2.5 sm:p-3 rounded-2xl glass-card border border-white/5 hover:border-blue-500/40 hover:bg-blue-500/10 flex items-center gap-2.5 transition-all group cursor-pointer" data-tab="networking">
-            <div class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-              <i data-lucide="network" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <span class="text-xs font-bold text-white block truncate">Networking</span>
-              <span class="text-[10px] text-slate-400 block truncate">Alliances</span>
-            </div>
+          <button type="button" onclick="showTab('masterclasses', true); closeMobileMenu();" class="mobile-nav-btn text-left p-2.5 sm:p-3 rounded-2xl glass-card border border-amber-400/35 bg-amber-400/5 hover:border-amber-300 hover:bg-amber-400/15 flex items-center gap-2.5 transition-all group cursor-pointer" data-tab="masterclasses">
+            <div class="w-8 h-8 rounded-xl bg-[#ffd600]/20 text-[#ffd600] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i data-lucide="play-circle" class="w-4 h-4"></i></div>
+            <div class="min-w-0"><span class="text-xs font-bold text-[#ffd600] block truncate">Master Classes</span><span class="text-[10px] text-amber-200/80 block truncate">Available • Videos</span></div>
           </button>
 
           <button type="button" onclick="showTab('bootcamp', true); closeMobileMenu();" class="mobile-nav-btn text-left p-2.5 sm:p-3 rounded-2xl glass-card border border-amber-500/30 bg-amber-500/5 hover:border-amber-400 hover:bg-amber-500/15 flex items-center gap-2.5 transition-all group cursor-pointer" data-tab="bootcamp">
@@ -3036,7 +3032,7 @@
                   <button type="button" onclick="openBootcampModal(6)" class="w-full text-left p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/50 transition-all cursor-pointer flex items-center justify-between gap-3 group">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 border-blue-400/60 shadow-md">
-                        <img src="assets/speaker-andrea-vivas.png" alt="Andrea Vivas" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                        <div class="w-full h-full bg-gradient-to-br from-blue-600/40 to-indigo-700/50 flex items-center justify-center text-sm font-black text-blue-100">AV</div>
                         <span class="absolute bottom-0 right-0 text-[11px] leading-none bg-black/60 rounded-tl px-1">🇻🇪</span>
                       </div>
                       <div class="min-w-0">
@@ -3243,6 +3239,66 @@
     </section>
 
     </div>
+
+<div id="tab-masterclasses" class="tab-pane hidden">
+<!-- ==================== AVAILABLE MASTER CLASSES (POLYGLOT MAP STYLE) ==================== -->
+    <section id="masterclasses" class="py-20 sm:py-24 relative overflow-hidden bg-gradient-to-b from-[#071449] via-[#0a1b5c] to-[#050816]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <!-- Hero Title -->
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            Available Master Classes
+          </h2>
+          <p class="mt-3 text-blue-100/90 text-sm sm:text-base leading-relaxed">
+            Pick a session, watch the full recording in order, and review key learnings from the Opportuneur Bootcamp Lab.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="mcFilters" class="flex flex-wrap items-center justify-center gap-2.5 mb-9">
+          <button type="button" data-mc="all" onclick="filterMasterClasses('all', this)" class="mc-pill active px-5 py-2 rounded-full text-xs sm:text-sm font-black bg-[#ffd600] text-[#071449] shadow-md transition-all cursor-pointer">All</button>
+          <button type="button" data-mc="forum" onclick="filterMasterClasses('forum', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Forum</button>
+          <button type="button" data-mc="emprendimiento" onclick="filterMasterClasses('emprendimiento', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Entrepreneurship</button>
+          <button type="button" data-mc="ia" onclick="filterMasterClasses('ia', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">AI &amp; Tech</button>
+          <button type="button" data-mc="salud" onclick="filterMasterClasses('salud', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Health</button>
+          <button type="button" data-mc="marketing" onclick="filterMasterClasses('marketing', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Marketing</button>
+          <button type="button" data-mc="idiomas" onclick="filterMasterClasses('idiomas', this)" class="mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer">Languages</button>
+        </div>
+
+        <!-- Yellow Highlight Banner -->
+        <div class="mb-10 rounded-3xl bg-[#ffd600] text-[#071449] px-5 sm:px-8 py-5 shadow-2xl shadow-blue-950/50 flex flex-col lg:flex-row items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#071449] flex items-center justify-center shrink-0 shadow-md p-2">
+              <img src="assets/logo-polyglot.png" alt="Polyglot Map" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-black leading-tight">100% Free Access · Official Playlist</h3>
+              <p class="text-xs sm:text-sm font-medium text-[#071449]/80 mt-0.5">
+                All recorded Opportuneur Bootcamp Lab Master Classes organized in session order.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <div class="flex items-baseline gap-1.5"><span class="text-lg sm:text-xl font-black">7</span><span class="text-xs font-bold opacity-80">sessions</span></div>
+            <div class="flex items-baseline gap-1.5"><span class="text-lg sm:text-xl font-black">11+ h</span><span class="text-xs font-bold opacity-80">of video</span></div>
+            <div class="flex items-baseline gap-1.5"><span class="text-lg sm:text-xl font-black">Free</span><span class="text-xs font-bold opacity-80">on-demand</span></div>
+            <a href="https://youtube.com/playlist?list=PLZBjF-wv9JQU&si=nVNuSKFMdgY9R6ti" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-[#071449] hover:bg-[#0d2270] text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2 whitespace-nowrap">
+              <span>Watch on YouTube</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ordered Video Cards Grid -->
+        <div id="mcGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+
+      </div>
+    </section>
+</div>
 
 <div id="tab-insights" class="tab-pane hidden">
 <!-- ==================== INSIGHTS & GALERÍA ==================== -->
@@ -4048,7 +4104,7 @@ An international summit connecting Latin American talent with global employment,
     startCountdown();
 
     // ==================== MODULAR SECTION TABS EXPLORER (TOP NAVBAR CAPSULE) ====================
-    var TAB_SECTIONS = ['concepto', 'sponsors', 'areas', 'agenda', 'speakers', 'networking', 'bootcamp', 'insights', 'registro'];
+    var TAB_SECTIONS = ['concepto', 'sponsors', 'areas', 'agenda', 'speakers', 'masterclasses', 'bootcamp', 'insights', 'registro'];
 
     function showTab(tabId, shouldScroll) {
       if (!tabId || TAB_SECTIONS.indexOf(tabId) === -1) {
@@ -4072,11 +4128,13 @@ An international summit connecting Latin American talent with global employment,
         var target = btn.getAttribute('data-tab');
         if (target === tabId) {
           btn.classList.add('active', 'bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-indigo-500/25', 'border-indigo-400/40');
-          btn.classList.remove('text-slate-300', 'text-amber-300', 'text-pink-300', 'text-sky-300');
+          btn.classList.remove('text-slate-300', 'text-amber-300', 'text-pink-300', 'text-sky-300', 'text-[#ffd600]');
         } else {
           btn.classList.remove('active', 'bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-indigo-500/25', 'border-indigo-400/40');
           if (target === 'bootcamp') {
             btn.classList.add('text-amber-300');
+          } else if (target === 'masterclasses') {
+            btn.classList.add('text-[#ffd600]');
           } else if (target === 'insights') {
             btn.classList.add('text-sky-300');
           } else if (target === 'registro') {
@@ -5450,7 +5508,7 @@ An international summit connecting Latin American talent with global employment,
         date: "MIÉ 9 DIC",
         time: "4:00 – 5:00 P.M.",
         badgeDate: "9/12 | 4–5 PM",
-        avatar: "assets/speaker-andrea-vivas.png",
+        avatar: "",
         slideClass: "assets/bootcamp-slides/14-andrea-vivas-class.jpg",
         slideBio: "assets/bootcamp-slides/15-andrea-vivas-bio.jpg",
         topic: "SMALL WORDS, BIG IMPACT",
@@ -5552,7 +5610,7 @@ An international summit connecting Latin American talent with global employment,
           : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08]';
         return `
           <button type="button" onclick="openBootcampModal(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-xl border ${activeClass} flex items-center gap-2 text-left transition-all cursor-pointer">
-            <img src="${s.avatar}" class="w-7 h-7 rounded-lg object-cover border border-white/20 shrink-0" alt="${s.name}" />
+            ${s.avatar ? `<img src="${s.avatar}" class="w-7 h-7 rounded-lg object-cover border border-white/20 shrink-0" alt="${s.name}" />` : `<span class="w-7 h-7 rounded-lg bg-blue-600/40 border border-white/20 shrink-0 flex items-center justify-center text-[10px] font-black text-white">${s.flag}</span>`}
             <div class="min-w-0">
               <span class="text-[10px] font-mono font-bold block truncate ${isActive ? 'text-amber-300' : 'text-slate-300'}">${s.badgeDate}</span>
               <span class="text-[11px] font-bold block truncate max-w-[100px] sm:max-w-[120px]">${s.name}</span>
@@ -5623,7 +5681,7 @@ An international summit connecting Latin American talent with global employment,
 
               <!-- Speaker Header with avatar -->
               <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/10 mb-4">
-                <img src="${speaker.avatar}" alt="${speaker.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shrink-0" />
+                ${speaker.avatar ? `<img src="${speaker.avatar}" alt="${speaker.name}" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-lg shrink-0" />` : `<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600/40 to-indigo-700/50 border-2 border-amber-400 shadow-lg shrink-0 flex items-center justify-center text-lg font-black text-white">${speaker.flag}</div>`}
                 <div class="min-w-0">
                   <h3 class="text-xl sm:text-2xl font-black text-white truncate">${speaker.name}</h3>
                   <p class="text-xs sm:text-sm text-amber-300 font-bold truncate">${speaker.role}</p>
@@ -5927,7 +5985,7 @@ An international summit connecting Latin American talent with global employment,
       var cards = bootcampSpeakersData.map(function (s, i) {
         if (s.id === 'clausura-utec') return '';
         return '<button type="button" onclick="openBootcampModal(' + i + ')" class="shrink-0 flex items-center gap-3 pl-2 pr-5 py-2 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/10 hover:border-amber-400/60 transition-all cursor-pointer">' +
-          '<img src="' + s.avatar + '" alt="' + s.name + '" loading="lazy" class="w-11 h-11 rounded-xl object-cover border-2 border-amber-400/70" />' +
+          (s.avatar ? '<img src="' + s.avatar + '" alt="' + s.name + '" loading="lazy" class="w-11 h-11 rounded-xl object-cover border-2 border-amber-400/70" />' : '<span class="w-11 h-11 rounded-xl bg-blue-600/40 border-2 border-amber-400/70 flex items-center justify-center text-sm font-black text-white">' + s.flag + '</span>') +
           '<span class="text-left"><span class="block text-xs font-black text-white whitespace-nowrap">' + s.flag + ' ' + s.name + '</span><span class="block text-[10px] text-blue-300 font-mono whitespace-nowrap">' + s.badgeDate + '</span></span></button>';
       }).join('');
       tr.innerHTML = cards + cards;
@@ -6001,7 +6059,7 @@ An international summit connecting Latin American talent with global employment,
     box.innerHTML = bootcampSpeakersData.map(function (s, i) {
       if (s.id === 'clausura-utec') return '';
       return '<article class="w-[86%] sm:w-[380px] glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 border border-indigo-400/25">' +
-        '<div class="flex items-center gap-3"><img src="' + s.avatar + '" alt="' + s.name + '" loading="lazy" class="w-12 h-12 rounded-2xl object-cover border-2 border-indigo-400/70" />' +
+        '<div class="flex items-center gap-3">' + (s.avatar ? '<img src="' + s.avatar + '" alt="' + s.name + '" loading="lazy" class="w-12 h-12 rounded-2xl object-cover border-2 border-indigo-400/70" />' : '<span class="w-12 h-12 rounded-2xl bg-blue-600/40 border-2 border-indigo-400/70 flex items-center justify-center text-base font-black text-white shrink-0">' + s.flag + '</span>') +
         '<div class="min-w-0"><h4 class="text-sm font-black text-white truncate">' + s.flag + ' ' + s.name + '</h4><p class="text-[11px] text-blue-300 truncate">' + s.role + '</p></div></div>' +
         '<div><div class="text-3xl leading-none text-indigo-400 font-serif">“</div><blockquote class="text-base font-bold text-white leading-snug -mt-1">' + s.quote + '</blockquote></div>' +
         '<div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2"><span class="text-[10px] font-mono uppercase text-amber-300 truncate">' + s.topic + '</span>' +
@@ -6086,6 +6144,82 @@ An international summit connecting Latin American talent with global employment,
       else { grid.classList.add('sm:grid-cols-2', 'lg:grid-cols-2'); grid.classList.remove('max-w-2xl', 'mx-auto'); }
     }
   };
+
+
+  /* ---------- Master Classes Disponibles (YouTube Playlist Embed) ---------- */
+  var MC_DATA = [{"id": "eoRLbLlwOl0", "order": "Opening Event", "cat": "forum", "catLabel": "🌐 Impact Forum", "dur": "3:58:35", "title": "OPPORTUNEUR IMPACT FORUM 2026", "speaker": "Polyglot Map & YLAI Alumni", "role": "Full International Forum · 5 Tracks", "avatar": "assets/logo-polyglot.png", "desc": "Full recording of the international forum featuring live panels on entrepreneurship, AI, health, and global networking."}, {"id": "eM0bC_BBRF4", "order": "Session 1", "cat": "emprendimiento", "catLabel": "🚀 Entrepreneurship", "dur": "1:20:10", "title": "Blue Entrepreneurship: Challenges & Opportunities", "speaker": "Karla Calderón 🇵🇪", "role": "CEO of PAKUCHA · Marine Biologist YLAI 2024", "avatar": "assets/speaker-karla-calderon.jpg", "desc": "Science, sustainability, and innovation applied to marine resources and artisanal fishing communities."}, {"id": "wu3oWahe0pE", "order": "Session 2", "cat": "ia", "catLabel": "🤖 AI & Tech", "dur": "1:00:26", "title": "Artificial Superintelligence", "speaker": "Pedro Crisóstomo 🇵🇪", "role": "Professor at PUCP & UTEC · Fulbright / YLAI", "avatar": "assets/speaker-pedro-crisostomo.jpg", "desc": "How to think, create, and compete in the new era of AI with social and business impact."}, {"id": "zPaxwlJil9Y", "order": "Session 3", "cat": "salud", "catLabel": "💚 Health", "dur": "48:41", "title": "Entrepreneurship in Health", "speaker": "Nataly Napanga 🇵🇪", "role": "Co-Director & CEO Splendia · YLAI 2026", "avatar": "assets/speaker-nataly-napanga.jpg", "desc": "Vocation, innovation, and sustainable business models for creating high-impact health ventures."}, {"id": "a8ONPl6kGjw", "order": "Session 4", "cat": "ia", "catLabel": "🤖 AI & Tech", "dur": "1:23:21", "title": "From AI User to AI Architect", "speaker": "Melanie Almeyda 🇵🇪", "role": "Founder & CEO Polyglot Map · YLAI 2026", "avatar": "assets/speaker-melanie-almeyda.jpg", "desc": "Move beyond using tools to designing automated workflows and scalable real-world AI solutions."}, {"id": "HRWguns2kGM", "order": "Session 5", "cat": "marketing", "catLabel": "📣 Marketing", "dur": "1:50:03", "title": "Digital Marketing with AI", "speaker": "Jorge Escalante 🇸🇻", "role": "Director at Protolab · YLAI Fellow 2026", "avatar": "assets/speaker-jorge-escalante.jpg", "desc": "From chaos to process: practical strategies, content systems, and AI-powered digital marketing."}, {"id": "VIMgUoBt_y4", "order": "Session 6", "cat": "idiomas", "catLabel": "🇺🇸 Languages", "dur": "1:09:38", "title": "Unlock Your English", "speaker": "Jefferson Avilez 🇪🇨", "role": "Entrepreneur & Educator · Mr. Jeff English", "avatar": "assets/speaker-jefferson-avilez.jpg", "desc": "Practical techniques and strategies to unlock your English fluency and open global opportunities."}];
+  var mcFilter = 'all';
+  var mcAvail = LANG === 'en' ? 'Available' : 'Disponible';
+  var mcPlayLbl = LANG === 'en' ? 'Watch here' : 'Reproducir aquí';
+  var mcYtLbl = 'YouTube ↗';
+
+  function renderMasterClasses() {
+    var grid = $('mcGrid');
+    if (!grid) return;
+    var list = MC_DATA.filter(function (v) { return mcFilter === 'all' || v.cat === mcFilter; });
+    grid.innerHTML = list.map(function (v) {
+      var thumb = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+      return '<article class="bg-white text-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-blue-200/20 flex flex-col transition-transform duration-300 hover:-translate-y-1">' +
+        '<div id="mc-player-' + v.id + '" class="relative aspect-video bg-[#071449] overflow-hidden group cursor-pointer" onclick="playMasterClass(\'' + v.id + '\')">' +
+          '<img src="' + thumb + '" alt="' + v.title + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-slate-950/40"></div>' +
+          '<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[11px] font-bold border border-white/15">' + v.catLabel + '</span>' +
+          '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shadow">' + mcAvail + '</span>' +
+          '<div class="absolute inset-0 flex items-center justify-center">' +
+            '<span class="w-14 h-14 rounded-full bg-[#ffd600] text-[#071449] flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform"><i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i></span>' +
+          '</div>' +
+          '<span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-amber-300 text-[11px] font-bold flex items-center gap-1.5 border border-white/15"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ' + v.order + ' · ' + v.dur + '</span>' +
+        '</div>' +
+        '<div class="p-5 flex-1 flex flex-col justify-between">' +
+          '<div>' +
+            '<h3 class="text-lg font-black text-[#071449] leading-snug">' + v.title + '</h3>' +
+            '<div class="flex items-center gap-2.5 mt-3">' +
+              '<img src="' + v.avatar + '" alt="' + v.speaker + '" loading="lazy" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0 bg-[#071449]" />' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-extrabold text-[#071449] truncate">' + v.speaker + '</div>' +
+                '<div class="text-[11px] text-slate-500 truncate">' + v.role + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<p class="mt-3 text-xs text-slate-600 leading-relaxed">' + v.desc + '</p>' +
+          '</div>' +
+          '<div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">' +
+            '<button type="button" onclick="playMasterClass(\'' + v.id + '\')" class="px-4 py-2 rounded-full bg-[#071449] hover:bg-[#10267a] text-white font-bold text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm">' +
+              '<i data-lucide="play-circle" class="w-3.5 h-3.5 text-[#ffd600]"></i><span>' + mcPlayLbl + '</span>' +
+            '</button>' +
+            '<a href="https://www.youtube.com/watch?v=' + v.id + '&list=PLZBjF-wv9JQU" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-blue-700 hover:text-blue-900 transition-colors">' + mcYtLbl + '</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    icons();
+  }
+
+  window.playMasterClass = function (videoId) {
+    var el = $('mc-player-' + videoId);
+    if (!el) return;
+    el.onclick = null;
+    el.classList.remove('cursor-pointer');
+    el.innerHTML = '<iframe class="w-full h-full border-0" src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0" title="Master Class YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  };
+
+  window.filterMasterClasses = function (cat, btn) {
+    mcFilter = cat;
+    var wrap = $('mcFilters');
+    if (wrap) {
+      wrap.querySelectorAll('.mc-pill').forEach(function (b) {
+        var on = (b === btn);
+        b.classList.toggle('active', on);
+        if (on) {
+          b.className = 'mc-pill active px-5 py-2 rounded-full text-xs sm:text-sm font-black bg-[#ffd600] text-[#071449] shadow-md transition-all cursor-pointer';
+        } else {
+          b.className = 'mc-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/15 text-white border border-white/25 transition-all cursor-pointer';
+        }
+      });
+    }
+    renderMasterClasses();
+  };
+
+  safe(renderMasterClasses);
 
   icons();
 })();
